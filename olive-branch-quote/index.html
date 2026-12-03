@@ -58,32 +58,13 @@ PASTE GLOBAL SITE TAG HERE:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
-<!-- ========================================================== -->
-<!-- GOOGLE PLACES API — REPLACE YOUR_API_KEY_HERE WITH REAL KEY -->
-<!-- ========================================================== -->
-<!--
-SETUP INSTRUCTIONS:
 
-1. Create Google Cloud account: https://console.cloud.google.com/
-2. Create a new project (e.g., "Odyssey Lawn Care Website")
-3. Enable the "Places API (New)" — search for it in the API library
-4. Create credentials -> API key
-5. RESTRICT THE KEY (very important to prevent abuse):
-   - Application restrictions: HTTP referrers
-   - Add referrer: https://odysseylawncarellc.com/*
-   - Add referrer: https://*.odysseylawncarellc.com/*
-   - API restrictions: Restrict to "Places API (New)" + "Maps JavaScript API"
-6. Replace YOUR_API_KEY_HERE below with your actual key
-
-Free tier: $200/month credit (covers ~10,000 sessions). You'd pay $0
-unless your landing page gets very heavy traffic.
--->
 <style>
   :root {
     --cream: #FAF7F0; --paper: #F4EFE3;
     --sage-50: #EEF1E8; --sage-100: #DCE3D1; --sage-200: #B8C9A7; --sage-700: #4A5D3A;
     --forest: #1F3A24; --forest-ink: #0E1F14; --moss: #3F5A2E;
-    --terracotta: #C76D3B; --terracotta-dark: #A55524;
+    --terracotta: #a65326; --terracotta-dark: #8D431E;
     --ink: #1A1814; --muted: #6B6557; --line: #E3DDCE;
     --display: 'Fraunces', 'Times New Roman', serif;
     --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -656,7 +637,7 @@ unless your landing page gets very heavy traffic.
     font-weight: 700;
     margin-top: 1px;
   }
-  .lp-included-item h4 {
+  .lp-included-item h3 {
     font-family: var(--sans);
     font-size: 0.9375rem;
     font-weight: 600;
@@ -856,7 +837,8 @@ unless your landing page gets very heavy traffic.
   .lp-footer a:hover { text-decoration: underline; }
   .lp-footer-meta {
     font-size: 0.75rem;
-    opacity: 0.5;
+    opacity: 1;
+    color: #DCE3D1;
   }
 
   /* RESPONSIVE */
@@ -906,6 +888,7 @@ footer :focus-visible, .hero :focus-visible, .page-hero :focus-visible, .lp-hero
 .form-field [aria-invalid="true"] { border-color: #8A261C; }
 form button:disabled { opacity: .7; cursor: wait; }
 .hero .btn-primary, .lp-submit { background: #A55524; color: white; }
+.hero h1 em, .page-hero h1 em, .lp-hero h1 em, .about-hero h1 em, .final-cta h2 em, .lp-final-cta h2 em { color: #C76D3B; }
 .hero .btn-primary:hover, .lp-submit:hover { background: #8D431E; color: white; }
 .mobile-cta-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 .mobile-cta-bar a { min-height: 48px; }
@@ -1002,6 +985,7 @@ form button:disabled { opacity: .7; cursor: wait; }
   .site-nav .header-phone strong { font-size: clamp(17px, 4vw, 24px); letter-spacing: -.05em; }
   .estimate-hero { padding: 16px 0 32px; }
   .estimate-hero .estimate-hero-grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .estimate-hero [data-mobile-estimate] { order: -1; }
   .compact-estimate { justify-self: stretch; max-width: none; padding: 18px; }
   .estimate-hero h1 { font-size: clamp(34px,8vw,48px); }
 }
@@ -1055,7 +1039,7 @@ form button:disabled { opacity: .7; cursor: wait; }
       <a href="/contact-us/">Contact</a>
       <a href="#quoteForm" class="nav-cta">Get Estimate</a>
     </div>
-  <a href="tel:+16627330133" class="header-phone" aria-label="Call Odyssey Lawn Care at (662) 733-0133"><span class="header-phone-label">Call our local team</span><strong>(662) 733-0133</strong></a></div>
+  <a href="tel:+16627330133" class="header-phone" aria-label="Call our local team (662) 733-0133"><span class="header-phone-label">Call our local team</span><strong>(662) 733-0133</strong></a></div>
 </nav>
 
 <main id="main-content" tabindex="-1"><!-- HERO with form -->
@@ -1070,7 +1054,7 @@ form button:disabled { opacity: .7; cursor: wait; }
         <h1>Olive Branch's most reliable <em>lawn service.</em></h1>
 
         <p class="lp-hero-sub">
-          Professional lawn mowing in Olive Branch with the same team, same day, every week. <strong>190+ local homes. 100+ Google reviews. Starting at $50 per cut.</strong>
+          Professional lawn mowing in Olive Branch with the same team, same day, every week. <strong>100+ Google reviews. Starting at $50 per cut. 190+ homes.</strong>
         </p>
 
         <div class="lp-trust-row">
@@ -1086,8 +1070,8 @@ form button:disabled { opacity: .7; cursor: wait; }
         </div>
       </div>
 
-      <div id="quoteForm" tabindex="-1" class="compact-estimate" data-mobile-estimate=""><h2 class="compact-estimate-title">Get your free estimate.</h2><p class="compact-estimate-sub" title="Quote replies: Monday–Friday, 8 a.m.–5 p.m.">Usually within 2 business hours.</p><p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><form id="leadForm" action="https://formspree.io/f/mbdqkonp" method="POST" data-odyssey-form="quote" data-form-name="olive_branch_landing_page" data-page-name="Olive Branch Landing Page" data-scroll-target="quoteForm" aria-describedby="form-status"><input type="hidden" name="_subject" value="[GOOGLE ADS] New Olive Branch Lawn Mowing Lead">
-          <input type="hidden" name="page" value="Olive Branch Landing Page (Google Ads)">
+      <div id="quoteForm" tabindex="-1" class="compact-estimate" data-mobile-estimate=""><h2 class="compact-estimate-title">Get your free estimate.</h2><p class="compact-estimate-sub" title="Quote replies: Monday–Friday, 8 a.m.–5 p.m.">Usually within 2 business hours.</p><p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><form id="leadForm" action="https://formspree.io/f/mbdqkonp" method="POST" data-odyssey-form="quote" data-form-name="olive_branch_landing_page" data-page-name="Olive Branch Landing Page" data-scroll-target="quoteForm" aria-describedby="form-status">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">          <input type="hidden" name="page" value="Olive Branch Landing Page (Google Ads)">
 
           <input type="hidden" name="utm_source" id="utm_source">
           <input type="hidden" name="utm_medium" id="utm_medium">
@@ -1116,15 +1100,7 @@ form button:disabled { opacity: .7; cursor: wait; }
             <input type="text" id="lead-address" name="address" required placeholder="123 Main St, Olive Branch, MS 38654" autocomplete="street-address" aria-describedby="lead-address-error" minlength="6">
             <small id="lead-address-error" class="odyssey-field-error" hidden=""></small></div>
 
-          <div class="form-field"><label for="compact-service">What do you need?</label><select id="compact-service" name="service" required="" aria-describedby="compact-service-error"><option value="">Select a service</option><option value="Weekly Mowing">Weekly mowing</option><option value="Biweekly Mowing">Biweekly mowing</option></select><small id="compact-service-error" hidden="" class="odyssey-field-error"></small></div><details class="compact-notes"><summary>Add notes (optional)</summary><div class="form-field"><label for="compact-notes">Notes (optional)</label><textarea id="compact-notes" name="notes" rows="2" placeholder="Anything else we should know?" aria-describedby="compact-notes-error"></textarea><small id="compact-notes-error" hidden="" class="odyssey-field-error"></small></div></details><div class="form-field">
-            <label for="lead-frequency">How often?</label>
-            <select id="lead-frequency" name="frequency" required aria-describedby="lead-frequency-error">
-              <option value="">— Select —</option>
-              <option value="Weekly">Weekly mowing</option>
-              <option value="Biweekly">Biweekly mowing</option>
-              <option value="Not Sure">Not sure — recommend for me</option>
-            </select>
-            <small id="lead-frequency-error" class="odyssey-field-error" hidden=""></small></div>
+          <div class="form-field"><label for="compact-service">What do you need?</label><select id="compact-service" name="service" required="" aria-describedby="compact-service-error"><option value="">Select a service</option><option value="Weekly Mowing">Weekly mowing</option><option value="Biweekly Mowing">Biweekly mowing</option></select><small id="compact-service-error" hidden="" class="odyssey-field-error"></small></div><details class="compact-notes"><summary>Add notes (optional)</summary><div class="form-field"><label for="compact-notes">Notes (optional)</label><textarea id="compact-notes" name="notes" rows="2" placeholder="Anything else we should know?" aria-describedby="compact-notes-error"></textarea><small id="compact-notes-error" hidden="" class="odyssey-field-error"></small></div></details>
 
           <button type="submit" class="compact-submit">Get My Estimate</button><p class="odyssey-form-note">We’ll contact you by text, phone, or email about your estimate.</p></form>
       <div class="lp-form-success" id="formSuccess" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
@@ -1237,42 +1213,42 @@ form button:disabled { opacity: .7; cursor: wait; }
       <div class="lp-included-item">
         <div class="lp-included-check">✓</div>
         <div>
-          <h4>Precision mowing</h4>
+          <h3>Precision mowing</h3>
           <p>Cut at the right height for your grass and the season.</p>
         </div>
       </div>
       <div class="lp-included-item">
         <div class="lp-included-check">✓</div>
         <div>
-          <h4>String-trimming</h4>
+          <h3>String-trimming</h3>
           <p>Fence lines, beds, and around trees — clean every time.</p>
         </div>
       </div>
       <div class="lp-included-item">
         <div class="lp-included-check">✓</div>
         <div>
-          <h4>Hard surface edging</h4>
+          <h3>Hard surface edging</h3>
           <p>Sidewalks, driveways, walkways — sharp lines every visit.</p>
         </div>
       </div>
       <div class="lp-included-item">
         <div class="lp-included-check">✓</div>
         <div>
-          <h4>Full blow-off</h4>
+          <h3>Full blow-off</h3>
           <p>Sidewalks, driveway, porch, and patio cleared of clippings.</p>
         </div>
       </div>
       <div class="lp-included-item">
         <div class="lp-included-check">✓</div>
         <div>
-          <h4>Same team weekly</h4>
+          <h3>Same team weekly</h3>
           <p>You see the same faces. They know your property.</p>
         </div>
       </div>
       <div class="lp-included-item">
         <div class="lp-included-check">✓</div>
         <div>
-          <h4>Insured + professional</h4>
+          <h3>Insured + professional</h3>
           <p>Fully insured Mississippi LLC. Certificate available on request.</p>
         </div>
       </div>
@@ -1390,11 +1366,13 @@ form button:disabled { opacity: .7; cursor: wait; }
   <div class="container">
     <div class="lp-footer-inner">
       <div>
-        <a href="tel:6627330133">(662) 733-0133</a>
+        <a href="tel:+16627330133">(662) 733-0133</a>
          · 
         <a href="mailto:michael@odysseylawncarellc.com">michael@odysseylawncarellc.com</a>
          · 
         <a href="/careers/">Careers</a>
+         · 
+        <a href="/privacy/">Privacy Policy</a>
       </div>
       <div class="lp-footer-meta">© 2026 Odyssey Lawn Care LLC · Serving Southaven &amp; Olive Branch, MS</div>
     </div>
@@ -1408,21 +1386,6 @@ form button:disabled { opacity: .7; cursor: wait; }
   const navigation = document.getElementById('primary-navigation');
   const mobile = window.matchMedia('(max-width: 1100px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const phoneLayout = window.matchMedia('(max-width: 720px)');
-  // Move the existing form, never clone it: retain entered values and listeners.
-  const estimatePositions = [...document.querySelectorAll('[data-mobile-estimate]')].map(node => {
-    const marker = document.createComment('Original estimate position');
-    node.before(marker);
-    return {node, marker};
-  });
-  function syncEstimateLayout() {
-    estimatePositions.forEach(({node, marker}) => {
-      if (phoneLayout.matches) node.parentElement.prepend(node);
-      else marker.after(node);
-    });
-  }
-  syncEstimateLayout();
-  phoneLayout.addEventListener('change', syncEstimateLayout);
   const dropdowns = [...nav.querySelectorAll('.nav-dropdown')];
 
   function setDropdown(dropdown, open) {
@@ -1612,7 +1575,11 @@ form button:disabled { opacity: .7; cursor: wait; }
         const data = new FormData(form);
         if (!data.get('_subject')) {
           const name = [data.get('first_name'), data.get('last_name')].map(value => String(value || '').trim()).join(' ');
+          if (isApplication) {
+            data.set('_subject', `New Application — ${form.dataset.pageName} — ${name || 'Website Applicant'} (${data.get('position') || 'Open role'})`);
+          } else {
           data.set('_subject', `New Quote Request — ${form.dataset.pageName} — ${name || 'Website Lead'} (${data.get('service') || 'Lawn care'})`);
+          }
         }
         const response = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: controller.signal });
         if (!response.ok) throw new Error('Request was not accepted');
@@ -1654,28 +1621,6 @@ form button:disabled { opacity: .7; cursor: wait; }
       track('contact_click', { contact_method: link.getAttribute('href').startsWith('tel:') ? 'phone' : 'sms', page: window.location.pathname });
     });
   });
-  // Optional enhancement only: manual address entry always works without Maps.
-  window.initAddressAutocomplete = function () {
-    const address = document.getElementById('lead-address');
-    if (!address || !window.google?.maps?.places?.Autocomplete) return;
-    try {
-      const autocomplete = new window.google.maps.places.Autocomplete(address, {
-        bounds: { south: 34.85, west: -89.95, north: 35.00, east: -89.75 },
-        strictBounds: false, componentRestrictions: { country: 'us' },
-        fields: ['formatted_address'], types: ['address']
-      });
-      autocomplete.addListener('place_changed', () => {
-        const place = autocomplete.getPlace();
-        if (!place.formatted_address) return;
-        address.value = place.formatted_address;
-        address.dispatchEvent(new Event('input', { bubbles: true }));
-        address.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-    } catch (_) { /* Leave the regular street-address input available. */ }
-  };
 })();
-</script><script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCGz-BfdewA49nQNC3TB4a32awKZI2YrxM&amp;libraries=places&amp;callback=initAddressAutocomplete">
-</script>
-
-</body>
+</script></body>
 </html>
