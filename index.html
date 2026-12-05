@@ -17,6 +17,9 @@
 <!-- Hero photo preloads. Each must stay identical to its <source> in .hero-bg (same files, same sizes), or the photo downloads twice. -->
 <link rel="preload" as="image" type="image/avif" media="(max-width: 540px)" imagesrcset="/christmas-lights/christmas-lights-hero-mobile-405.avif 405w, /christmas-lights/christmas-lights-hero-mobile-540.avif 540w, /christmas-lights/christmas-lights-hero-mobile-810.avif 810w" imagesizes="42.18vw" fetchpriority="high">
 <link rel="preload" as="image" type="image/avif" media="not all and (max-width: 540px)" imagesrcset="/christmas-lights/christmas-lights-hero-960.avif 960w, /christmas-lights/christmas-lights-hero-1280.avif 1280w, /christmas-lights/christmas-lights-hero.avif 1920w" imagesizes="100vw" fetchpriority="high">
+<!-- Hold the first paint until the whole estimate form has arrived (#formSuccess is the element right after it).
+     On phones the form sits above the headline, so painting half a form made the headline jump down. -->
+<link rel="expect" href="#formSuccess" blocking="render">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
