@@ -185,8 +185,8 @@
     --forest: #1F3A24;
     --forest-ink: #0E1F14;
     --moss: #3F5A2E;
-    --terracotta: #C76D3B;
-    --terracotta-dark: #A55524;
+    --terracotta: #a65326;
+    --terracotta-dark: #8D431E;
     --ink: #1A1814;
     --muted: #6B6557;
     --line: #E3DDCE;
@@ -307,7 +307,7 @@
   .footer-brand .logo { display: inline-flex; align-items: center; margin-bottom: 0.75rem; }
   .footer-brand .logo img { height: 54px; width: auto; max-width: 240px; }
   .footer-brand p { color: var(--sage-100); font-size: 0.875rem; line-height: 1.6; max-width: 320px; opacity: 0.75; }
-  .footer-col h4 { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); margin-bottom: 1rem; }
+  .footer-col h3 { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream); margin-bottom: 1rem; }
   .footer-col ul { list-style: none; }
   .footer-col li { margin-bottom: 0.625rem; }
   .footer-col a { color: var(--sage-100); text-decoration: none; font-size: 0.9375rem; opacity: 0.75; transition: opacity 0.2s; }
@@ -372,6 +372,7 @@ footer :focus-visible, .hero :focus-visible, .page-hero :focus-visible, .lp-hero
 .form-field [aria-invalid="true"] { border-color: #8A261C; }
 form button:disabled { opacity: .7; cursor: wait; }
 .hero .btn-primary, .lp-submit { background: #A55524; color: white; }
+.hero h1 em, .page-hero h1 em, .lp-hero h1 em, .about-hero h1 em, .final-cta h2 em, .lp-final-cta h2 em { color: #C76D3B; }
 .hero .btn-primary:hover, .lp-submit:hover { background: #8D431E; color: white; }
 .mobile-cta-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 .mobile-cta-bar a { min-height: 48px; }
@@ -468,6 +469,7 @@ form button:disabled { opacity: .7; cursor: wait; }
   .site-nav .header-phone strong { font-size: clamp(17px, 4vw, 24px); letter-spacing: -.05em; }
   .estimate-hero { padding: 16px 0 32px; }
   .estimate-hero .estimate-hero-grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .estimate-hero [data-mobile-estimate] { order: -1; }
   .compact-estimate { justify-self: stretch; max-width: none; padding: 18px; }
   .estimate-hero h1 { font-size: clamp(34px,8vw,48px); }
 }
@@ -521,7 +523,7 @@ form button:disabled { opacity: .7; cursor: wait; }
       <a href="/contact-us/">Contact</a>
       <a href="#apply" class="nav-cta">Apply Now</a>
     </div>
-  <a href="tel:+16627330133" class="header-phone" aria-label="Call Odyssey Lawn Care at (662) 733-0133"><span class="header-phone-label">Call our local team</span><strong>(662) 733-0133</strong></a></div>
+  <a href="tel:+16627330133" class="header-phone" aria-label="Call our local team (662) 733-0133"><span class="header-phone-label">Call our local team</span><strong>(662) 733-0133</strong></a></div>
 </nav>
 
 <main id="main-content" tabindex="-1"><section class="hero">
@@ -662,8 +664,9 @@ form button:disabled { opacity: .7; cursor: wait; }
           <p>We'll review your information and reach out if it looks like a good fit.</p>
         </div>
 
-        <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><form id="careersForm" action="https://formspree.io/f/mbdqkonp" method="POST" data-odyssey-form="application" data-form-name="careers_application" data-page-name="Careers Page" data-scroll-target="apply" aria-describedby="form-status">
-          <input type="hidden" name="_subject" value="New Careers Application">
+        <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><!-- TODO: Give the careers form its own Formspree id. It currently shares mbdqkonp with quote requests. -->
+<form id="careersForm" action="https://formspree.io/f/mbdqkonp" method="POST" data-odyssey-form="application" data-form-name="careers_application" data-page-name="Careers Page" data-scroll-target="apply" aria-describedby="form-status">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
           <input type="hidden" name="page" value="Careers Page">
 
           <div class="form-row-2">
@@ -815,7 +818,7 @@ form button:disabled { opacity: .7; cursor: wait; }
         <p>Reliable, professional lawn care for Southaven and Olive Branch homeowners. Southaven-based, built for the long haul.</p>
       </div>
       <div class="footer-col">
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>
           <li><a href="/lawn-mowing/">Lawn Mowing</a></li>
           <li><a href="/bush-trimming-removal/">Bush Trimming</a></li>
@@ -829,7 +832,7 @@ form button:disabled { opacity: .7; cursor: wait; }
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Service Areas</h4>
+        <h3>Service Areas</h3>
         <ul>
           <li><a href="/southaven-ms/">Southaven, MS</a></li>
           <li><a href="/olive-branch-ms/">Olive Branch, MS</a></li>
@@ -837,14 +840,15 @@ form button:disabled { opacity: .7; cursor: wait; }
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Get In Touch</h4>
+        <h3>Get In Touch</h3>
         <ul>
-          <li><a href="tel:6627330133">(662) 733-0133</a></li>
+          <li><a href="tel:+16627330133">(662) 733-0133</a></li>
           <li><a href="mailto:michael@odysseylawncarellc.com">michael@odysseylawncarellc.com</a></li>
           <li><a href="/about-us/">About Us</a></li>
           <li><a href="/careers/">Careers</a></li>
           <li><a href="/faq/">FAQ</a></li>
           <li><a href="/contact-us/">Contact</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
         </ul>
       </div>
     </div>
@@ -867,21 +871,6 @@ form button:disabled { opacity: .7; cursor: wait; }
   const navigation = document.getElementById('primary-navigation');
   const mobile = window.matchMedia('(max-width: 1100px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const phoneLayout = window.matchMedia('(max-width: 720px)');
-  // Move the existing form, never clone it: retain entered values and listeners.
-  const estimatePositions = [...document.querySelectorAll('[data-mobile-estimate]')].map(node => {
-    const marker = document.createComment('Original estimate position');
-    node.before(marker);
-    return {node, marker};
-  });
-  function syncEstimateLayout() {
-    estimatePositions.forEach(({node, marker}) => {
-      if (phoneLayout.matches) node.parentElement.prepend(node);
-      else marker.after(node);
-    });
-  }
-  syncEstimateLayout();
-  phoneLayout.addEventListener('change', syncEstimateLayout);
   const dropdowns = [...nav.querySelectorAll('.nav-dropdown')];
 
   function setDropdown(dropdown, open) {
@@ -1071,7 +1060,11 @@ form button:disabled { opacity: .7; cursor: wait; }
         const data = new FormData(form);
         if (!data.get('_subject')) {
           const name = [data.get('first_name'), data.get('last_name')].map(value => String(value || '').trim()).join(' ');
+          if (isApplication) {
+            data.set('_subject', `New Application — ${form.dataset.pageName} — ${name || 'Website Applicant'} (${data.get('position') || 'Open role'})`);
+          } else {
           data.set('_subject', `New Quote Request — ${form.dataset.pageName} — ${name || 'Website Lead'} (${data.get('service') || 'Lawn care'})`);
+          }
         }
         const response = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: controller.signal });
         if (!response.ok) throw new Error('Request was not accepted');
@@ -1113,25 +1106,6 @@ form button:disabled { opacity: .7; cursor: wait; }
       track('contact_click', { contact_method: link.getAttribute('href').startsWith('tel:') ? 'phone' : 'sms', page: window.location.pathname });
     });
   });
-  // Optional enhancement only: manual address entry always works without Maps.
-  window.initAddressAutocomplete = function () {
-    const address = document.getElementById('lead-address');
-    if (!address || !window.google?.maps?.places?.Autocomplete) return;
-    try {
-      const autocomplete = new window.google.maps.places.Autocomplete(address, {
-        bounds: { south: 34.85, west: -89.95, north: 35.00, east: -89.75 },
-        strictBounds: false, componentRestrictions: { country: 'us' },
-        fields: ['formatted_address'], types: ['address']
-      });
-      autocomplete.addListener('place_changed', () => {
-        const place = autocomplete.getPlace();
-        if (!place.formatted_address) return;
-        address.value = place.formatted_address;
-        address.dispatchEvent(new Event('input', { bubbles: true }));
-        address.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-    } catch (_) { /* Leave the regular street-address input available. */ }
-  };
 })();
 </script></body>
 </html>

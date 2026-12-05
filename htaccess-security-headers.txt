@@ -1,0 +1,21 @@
+# Suggested Apache headers for Odyssey Lawn Care on Bluehost.
+# This file is NOT live. Do not rename it to .htaccess.
+# Paste the directives below into the real .htaccess by hand if you want them.
+# A full Content-Security-Policy is not included here, because it would block
+# Google Fonts, Google Analytics, and Formspree. Only frame-ancestors is set.
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>
+
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+  AddCharset UTF-8 .html
+</IfModule>
+
+ErrorDocument 404 /404.html
