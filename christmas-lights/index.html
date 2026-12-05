@@ -10,7 +10,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" type="image/webp" href="/christmas-lights/christmas-lights-hero.webp" imagesrcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<!-- Hero photo preloads. Each must stay identical to its <source> in .page-hero-bg (same files, same sizes), or the photo downloads twice. These are the same files the homepage uses. -->
+<link rel="preload" as="image" type="image/avif" media="(max-width: 540px)" imagesrcset="/christmas-lights/christmas-lights-hero-mobile-405.avif 405w, /christmas-lights/christmas-lights-hero-mobile-540.avif 540w, /christmas-lights/christmas-lights-hero-mobile-810.avif 810w" imagesizes="42.18vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="not all and (max-width: 540px)" imagesrcset="/christmas-lights/christmas-lights-hero-960.avif 960w, /christmas-lights/christmas-lights-hero-1280.avif 1280w, /christmas-lights/christmas-lights-hero.avif 1920w" imagesizes="100vw" fetchpriority="high">
 
 <!-- Open Graph -->
 <meta property="og:title" content="Christmas Lights Southaven &amp; Olive Branch MS | Odyssey">
@@ -1542,7 +1544,10 @@ main > section:not(:first-of-type) {
 
 <main id="main-content" tabindex="-1"><!-- PAGE HERO -->
 <section class="page-hero estimate-hero">
-  <div class="page-hero-bg"><img src="/christmas-lights/christmas-lights-hero.webp" srcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high"></div>
+  <!-- Phones get the middle strip of the photo (the only part a tall, narrow hero shows) at the same sharpness as before.
+       42.18vw keeps the choice of small/medium/large file per screen the same as the full-width files at 100vw.
+       If an .avif fails to load, the <img> drops the <source> tags and falls back to the .webp files. -->
+  <div class="page-hero-bg"><picture><source media="(max-width: 540px)" type="image/avif" srcset="/christmas-lights/christmas-lights-hero-mobile-405.avif 405w, /christmas-lights/christmas-lights-hero-mobile-540.avif 540w, /christmas-lights/christmas-lights-hero-mobile-810.avif 810w" sizes="42.18vw" width="810" height="1080"><source type="image/avif" srcset="/christmas-lights/christmas-lights-hero-960.avif 960w, /christmas-lights/christmas-lights-hero-1280.avif 1280w, /christmas-lights/christmas-lights-hero.avif 1920w" sizes="100vw"><img src="/christmas-lights/christmas-lights-hero.webp" srcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" onerror="this.onerror=null;this.parentNode.querySelectorAll('source').forEach(function(s){s.remove()})"></picture></div>
   <div class="bulb-string top" aria-hidden="true"></div>
   <div class="container">
     <div class="estimate-hero-grid"><div class="page-hero-inner estimate-hero-copy">

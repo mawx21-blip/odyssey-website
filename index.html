@@ -14,7 +14,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" type="image/webp" href="/christmas-lights/christmas-lights-hero.webp" imagesrcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<!-- Hero photo preloads. Each must stay identical to its <source> in .hero-bg (same files, same sizes), or the photo downloads twice. -->
+<link rel="preload" as="image" type="image/avif" media="(max-width: 540px)" imagesrcset="/christmas-lights/christmas-lights-hero-mobile-405.avif 405w, /christmas-lights/christmas-lights-hero-mobile-540.avif 540w, /christmas-lights/christmas-lights-hero-mobile-810.avif 810w" imagesizes="42.18vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="not all and (max-width: 540px)" imagesrcset="/christmas-lights/christmas-lights-hero-960.avif 960w, /christmas-lights/christmas-lights-hero-1280.avif 1280w, /christmas-lights/christmas-lights-hero.avif 1920w" imagesizes="100vw" fetchpriority="high">
+<!-- Hold the first paint until the whole estimate form has arrived (#formSuccess is the element right after it).
+     On phones the form sits above the headline, so painting half a form made the headline jump down. -->
+<link rel="expect" href="#formSuccess" blocking="render">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
@@ -262,13 +267,32 @@
 }
 </script>
 
-<!-- Google Analytics (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1PZ1QWVX6S"></script>
+<!-- Google Analytics (GA4). Same tag and events as every other page. The gtag.js file (about 190 KB) is
+     requested once the page has loaded, or on the visitor's first tap, scroll or key press, so it does not
+     compete with the hero photo. Events sent before it arrives wait in dataLayer and go out when it loads. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-1PZ1QWVX6S');
+  (function () {
+    var started = false;
+    var firstActions = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+    function loadGtag() {
+      if (started) return;
+      started = true;
+      firstActions.forEach(function (type) { removeEventListener(type, loadGtag, true); });
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-1PZ1QWVX6S';
+      document.head.appendChild(script);
+    }
+    firstActions.forEach(function (type) { addEventListener(type, loadGtag, { capture: true, passive: true }); });
+    if (document.readyState === 'complete') loadGtag();
+    else addEventListener('load', function () { setTimeout(loadGtag, 0); }, { once: true });
+    // A stalled image must not hold analytics back indefinitely.
+    setTimeout(loadGtag, 5000);
+  })();
 </script>
 <noscript><style>
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/fraunces-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -1867,7 +1891,7 @@ main > section:not(:first-of-type) {
 /* Seasonal homepage: night-blue hero and installs strip with C9 bulb strings. Remove this block and the strip in January. */
 :root { --night: #0B1830; --glow: #F5C76A; --snow: #EEF2F8; }
 .hero { background: var(--night); padding-top: clamp(64px, 7vw, 96px); padding-bottom: clamp(48px, 6vw, 80px); }
-/* The hero photo is the <img> inside .hero-bg (loads first, sized per screen). In January, delete that <img> with this block. */
+/* The hero photo is the <picture> inside .hero-bg (loads first, sized per screen). In January, delete that <picture> and its two preload links in <head> with this block. */
 .hero-bg { background-image: none; }
 .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 .hero-bg::after { background: linear-gradient(90deg, rgba(8,17,36,.95) 0%, rgba(8,17,36,.80) 45%, rgba(8,17,36,.35) 100%); }
@@ -1965,7 +1989,10 @@ main > section:not(:first-of-type) {
 <main id="main-content" tabindex="-1">
 <!-- ==================== HERO ==================== -->
 <section class="hero estimate-hero">
-  <div class="hero-bg"><img src="/christmas-lights/christmas-lights-hero.webp" srcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high"></div>
+  <!-- Phones get the middle strip of the photo (the only part a tall, narrow hero shows) at the same sharpness as before.
+       42.18vw keeps the choice of small/medium/large file per screen the same as the full-width files at 100vw.
+       If an .avif fails to load, the <img> drops the <source> tags and falls back to the .webp files. -->
+  <div class="hero-bg"><picture><source media="(max-width: 540px)" type="image/avif" srcset="/christmas-lights/christmas-lights-hero-mobile-405.avif 405w, /christmas-lights/christmas-lights-hero-mobile-540.avif 540w, /christmas-lights/christmas-lights-hero-mobile-810.avif 810w" sizes="42.18vw" width="810" height="1080"><source type="image/avif" srcset="/christmas-lights/christmas-lights-hero-960.avif 960w, /christmas-lights/christmas-lights-hero-1280.avif 1280w, /christmas-lights/christmas-lights-hero.avif 1920w" sizes="100vw"><img src="/christmas-lights/christmas-lights-hero.webp" srcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" onerror="this.onerror=null;this.parentNode.querySelectorAll('source').forEach(function(s){s.remove()})"></picture></div>
   <div class="bulb-string top" aria-hidden="true"></div>
   <div class="container">
     <div class="hero-grid estimate-hero-grid">
