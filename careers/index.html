@@ -169,13 +169,28 @@
   gtag('config', 'G-1PZ1QWVX6S');
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
+<noscript><style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/fraunces-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style></noscript>
 
 <style>
+  @font-face {
+    font-family: 'Fraunces Fallback';
+    src: local('Georgia'), local('Times New Roman'), local('Liberation Serif'), local('DejaVu Serif');
+    size-adjust: 111.6%;
+    ascent-override: 87.7%;
+    descent-override: 22.4%;
+    line-gap-override: 0%;
+  }
+  @font-face {
+    font-family: 'Inter Fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('Roboto'), local('Liberation Sans'), local('DejaVu Sans');
+    size-adjust: 107%;
+    ascent-override: 90.5%;
+    descent-override: 22.5%;
+    line-gap-override: 0%;
+  }
   :root {
     --cream: #FAF7F0;
     --paper: #F4EFE3;
@@ -191,8 +206,8 @@
     --ink: #1A1814;
     --muted: #6B6557;
     --line: #E3DDCE;
-    --display: 'Fraunces', 'Times New Roman', serif;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --display: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -421,7 +436,7 @@ form button:disabled { opacity: .7; cursor: wait; }
 .site-nav .mobile-toggle { grid-area: toggle; }
 .site-nav .header-phone { grid-area: phone; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; min-height: 48px; color: #1F3A24; text-decoration: none; white-space: nowrap; }
 .site-nav .header-phone-label { font-size: 12px; font-weight: 600; letter-spacing: .05em; line-height: 1.4; }
-.site-nav .header-phone strong { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 750; line-height: 1.2; letter-spacing: -.04em; }
+.site-nav .header-phone strong { font-family: 'Inter', 'Inter Fallback', sans-serif; font-size: 30px; font-weight: 750; line-height: 1.2; letter-spacing: -.04em; }
 .site-nav .header-phone:hover { color: #8D431E; }
 @media (min-width: 1101px) { .site-nav .nav-links > .nav-cta { display: none; } }
 .estimate-hero { padding: 36px 0 44px; min-height: 0; }
@@ -435,20 +450,20 @@ form button:disabled { opacity: .7; cursor: wait; }
 .estimate-hero .hero-ctas { gap: 12px; }
 .estimate-hero .breadcrumbs { margin-bottom: 18px; }
 .compact-estimate { color: #1A1814; background: #F9F3EE; border: 1px solid #E3DDCE; border-radius: 16px; padding: 22px; width: 100%; min-width: 0; max-width: 440px; justify-self: end; box-shadow: 0 12px 32px rgba(0,0,0,.12); text-align: left; }
-.compact-estimate .compact-estimate-title { color: #1F3A24; font-family: 'Inter',sans-serif; font-size: 24px; font-weight: 700; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.03em; }
+.compact-estimate .compact-estimate-title { color: #1F3A24; font-family: 'Inter', 'Inter Fallback', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.03em; }
 .compact-estimate .compact-estimate-sub { color: #514C40; font-size: 14px; line-height: 1.4; margin: 0 0 16px; }
 .compact-estimate form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
 .compact-estimate .compact-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
 .compact-estimate .form-field { margin: 0; min-width: 0; }
 .compact-estimate .form-field label { display: block; color: #1A1814; font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; line-height: 1.3; margin: 0 0 4px; }
-.compact-estimate .form-field input, .compact-estimate .form-field select, .compact-estimate .form-field textarea { box-sizing: border-box; display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 10px 11px; border: 1px solid #B9B8AE; border-radius: 7px; background-color: white; color: #1A1814; font-family: 'Inter',sans-serif; font-size: 16px; line-height: 1.35; }
+.compact-estimate .form-field input, .compact-estimate .form-field select, .compact-estimate .form-field textarea { box-sizing: border-box; display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 10px 11px; border: 1px solid #B9B8AE; border-radius: 7px; background-color: white; color: #1A1814; font-family: 'Inter', 'Inter Fallback', sans-serif; font-size: 16px; line-height: 1.35; }
 .compact-estimate .form-field input::placeholder, .compact-estimate .form-field textarea::placeholder { color: #68655C; opacity: 1; }
 .compact-estimate .form-field select { padding-right: 30px; }
 .compact-estimate .form-field textarea { min-height: 76px; height: 76px; resize: vertical; }
 .compact-estimate .compact-notes { margin: 0; padding: 0; }
 .compact-estimate .compact-notes summary { color: #1F3A24; font-size: 14px; line-height: 1.5; cursor: pointer; padding: 8px 0; }
 .compact-estimate .compact-notes[open] summary { margin-bottom: 4px; }
-.compact-estimate .compact-submit { display: block; width: 100%; min-height: 48px; border: 0; border-radius: 8px; padding: 12px 16px; margin: 0; color: white; background: #1F3A24; font-family: 'Inter',sans-serif; font-size: 16px; font-weight: 700; line-height: 1.4; cursor: pointer; }
+.compact-estimate .compact-submit { display: block; width: 100%; min-height: 48px; border: 0; border-radius: 8px; padding: 12px 16px; margin: 0; color: white; background: #1F3A24; font-family: 'Inter', 'Inter Fallback', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.4; cursor: pointer; }
 .compact-estimate .compact-submit:hover { background: #0E1F14; }
 .compact-estimate .odyssey-form-note { color: #514C40; font-size: 12px; line-height: 1.4; margin: 0; }
 .compact-estimate #formSuccess:not(.active) { display: none; }
@@ -477,6 +492,14 @@ form button:disabled { opacity: .7; cursor: wait; }
   .estimate-hero h1 { font-size: clamp(34px,8vw,48px); }
 }
 @media (max-width: 359px) { .compact-estimate .compact-row { grid-template-columns: minmax(0,1fr); } }
+
+:root { --header-height: 85px; }
+@media (max-width: 1100px) { :root { --header-height: 75px; } }
+@media (max-width: 720px) { :root { --header-height: 65px; } }
+main > section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
 </style></head>
 <body>
 
@@ -949,12 +972,26 @@ form button:disabled { opacity: .7; cursor: wait; }
   setMenu(false);
   nav.classList.add('nav-enhanced');
   window.addEventListener('pageshow', () => setMenu(false));
-  function measureHeader() {
-    document.documentElement.style.setProperty('--header-height', `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+  let lastHeaderHeight = null;
+  function setHeaderHeight(height) {
+    const px = Math.ceil(height);
+    if (!px) return;
+    if (lastHeaderHeight === null) {
+      lastHeaderHeight = Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0);
+    }
+    if (px === lastHeaderHeight) return;
+    lastHeaderHeight = px;
+    document.documentElement.style.setProperty('--header-height', `${px}px`);
   }
-  measureHeader();
-  if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(nav);
-  else window.addEventListener('resize', measureHeader);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(entries => {
+      const entry = entries[0];
+      const h = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+      if (h > 0) setHeaderHeight(h);
+    }).observe(nav);
+  } else {
+    window.addEventListener('resize', () => setHeaderHeight(nav.getBoundingClientRect().height));
+  }
 
   // FAQs remain readable if scripts are disabled; enhancement adds disclosures.
   const faqButtons = [...document.querySelectorAll('.faq-question, .lp-faq-q')];
@@ -1108,6 +1145,27 @@ form button:disabled { opacity: .7; cursor: wait; }
       track('contact_click', { contact_method: link.getAttribute('href').startsWith('tel:') ? 'phone' : 'sms', page: window.location.pathname });
     });
   });
+
+  if ('FontFace' in window && document.fonts) {
+    const ur = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+    let fontsStarted = false;
+    const loadFonts = () => {
+      if (fontsStarted) return;
+      fontsStarted = true;
+      [
+        ['Inter', '/fonts/inter-latin.woff2'],
+        ['Fraunces', '/fonts/fraunces-latin.woff2']
+      ].forEach(([family, url]) => {
+        const face = new FontFace(family, `url(${url}) format('woff2')`, { style: 'normal', weight: '400 700', display: 'swap', unicodeRange: ur });
+        face.load().then(loaded => document.fonts.add(loaded)).catch(() => {});
+      });
+    };
+    if (document.readyState === 'complete') loadFonts();
+    else {
+      window.addEventListener('load', loadFonts, { once: true });
+      window.setTimeout(loadFonts, 2500);
+    }
+  }
 })();
 </script></body>
 </html>
