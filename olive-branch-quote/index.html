@@ -11,8 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" type="image/webp" href="/hero-image-1200.webp" media="(max-width: 720px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="/hero-image.webp" media="(min-width: 721px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/hero-image-1200.webp" imagesrcset="/hero-image-768.webp 768w, /hero-image-1200.webp 1200w, /hero-image.webp 1600w" imagesizes="100vw" fetchpriority="high">
 
 <meta property="og:title" content="Olive Branch's Most Reliable Lawn Service">
 <meta property="og:description" content="Same team, same day, every week. 100+ Google reviews. Get a free quote in 2 business hours.">
@@ -56,7 +55,9 @@ PASTE GLOBAL SITE TAG HERE:
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
 
 
 <style>
@@ -222,11 +223,9 @@ PASTE GLOBAL SITE TAG HERE:
   .lp-hero-bg {
     position: absolute;
     inset: 0;
-    background-image: url('/hero-image.webp');
-    background-size: cover;
-    background-position: center 45%;
     z-index: -2;
   }
+  .lp-hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
   .lp-hero-bg::after {
     content: '';
     position: absolute;
@@ -990,14 +989,12 @@ form button:disabled { opacity: .7; cursor: wait; }
   .estimate-hero h1 { font-size: clamp(34px,8vw,48px); }
 }
 @media (max-width: 359px) { .compact-estimate .compact-row { grid-template-columns: minmax(0,1fr); } }
-/* Phones get a lighter copy of the same photo. */
-@media (max-width: 720px) { .lp-hero-bg { background-image: url('/hero-image-1200.webp'); } }
 </style></head>
 <body>
 
 <noscript><style>.site-nav .nav-dropdown-menu[hidden] { display:block!important; }</style></noscript><a class="skip-link" href="#main-content">Skip to main content</a><nav id="site-nav" aria-label="Main navigation" class="site-nav">
   <div class="nav-inner">
-    <a href="/" class="logo" aria-label="Odyssey Lawn Care"><img src="/header-logo-528.webp" alt="Odyssey Lawn Care" width="528" height="176"></a>
+    <a href="/" class="logo" aria-label="Odyssey Lawn Care"><img src="/header-logo-300.webp" srcset="/header-logo-300.webp 300w, /header-logo-528.webp 528w" sizes="(max-width: 720px) 150px, 204px" alt="Odyssey Lawn Care" width="300" height="100"></a>
     <button type="button" class="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation"><span aria-hidden="true">☰</span></button>
     <div class="nav-links" id="primary-navigation">
       <div class="nav-dropdown">
@@ -1044,7 +1041,7 @@ form button:disabled { opacity: .7; cursor: wait; }
 
 <main id="main-content" tabindex="-1"><!-- HERO with form -->
 <section class="lp-hero estimate-hero">
-  <div class="lp-hero-bg"></div>
+  <div class="lp-hero-bg"><img src="/hero-image-1200.webp" srcset="/hero-image-768.webp 768w, /hero-image-1200.webp 1200w, /hero-image.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high" decoding="async"></div>
   <div class="container">
     <div class="lp-hero-grid estimate-hero-grid">
 
