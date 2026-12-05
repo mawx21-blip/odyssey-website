@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" type="image/webp" href="/christmas-lights/christmas-lights-hero.webp" imagesrcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" imagesizes="(max-width: 720px) 160vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/christmas-lights/christmas-lights-hero.webp" imagesrcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" imagesizes="100vw" fetchpriority="high">
 
 <!-- Open Graph -->
 <meta property="og:title" content="Christmas Lights Southaven &amp; Olive Branch MS | Odyssey">
@@ -241,7 +241,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
 
 <style>
   :root {
@@ -646,6 +648,7 @@
   }
   .gallery-item.gallery-wide { grid-column: span 2; aspect-ratio: auto; position: relative; }
   .gallery-item.gallery-wide img { position: absolute; inset: 0; }
+  .gallery-item picture { display: block; width: 100%; height: 100%; }
   .gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .gallery:not(:has(.gallery-item)) { display: none; }
   @media (max-width: 900px) {
@@ -1469,7 +1472,7 @@ form button:disabled { opacity: .7; cursor: wait; }
 <noscript><style>.site-nav .nav-dropdown-menu[hidden] { display:block!important; }</style></noscript><a class="skip-link" href="#main-content">Skip to main content</a><!-- NAV -->
 <nav id="site-nav" aria-label="Main navigation" class="site-nav">
   <div class="nav-inner">
-    <a href="/" class="logo" aria-label="Odyssey Lawn Care"><img src="/header-logo-528.webp" alt="Odyssey Lawn Care" width="528" height="176"></a>
+    <a href="/" class="logo" aria-label="Odyssey Lawn Care"><img src="/header-logo-300.webp" srcset="/header-logo-300.webp 300w, /header-logo-528.webp 528w" sizes="(max-width: 720px) 150px, 204px" alt="Odyssey Lawn Care" width="300" height="100"></a>
     <button type="button" class="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation"><span aria-hidden="true">☰</span></button>
     <div class="nav-links" id="primary-navigation">
       <div class="nav-dropdown">
@@ -1516,7 +1519,7 @@ form button:disabled { opacity: .7; cursor: wait; }
 
 <main id="main-content" tabindex="-1"><!-- PAGE HERO -->
 <section class="page-hero estimate-hero">
-  <div class="page-hero-bg"><img src="/christmas-lights/christmas-lights-hero.webp" srcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" sizes="(max-width: 720px) 160vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="page-hero-bg"><img src="/christmas-lights/christmas-lights-hero.webp" srcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high"></div>
   <div class="bulb-string top" aria-hidden="true"></div>
   <div class="container">
     <div class="estimate-hero-grid"><div class="page-hero-inner estimate-hero-copy">
@@ -1620,11 +1623,11 @@ form button:disabled { opacity: .7; cursor: wait; }
       <p>Real homes we've lit in Southaven and Olive Branch.</p>
     </div>
     <div class="gallery-grid">
-      <figure class="gallery-item"><img src="/christmas-lights/christmas-lights-1.webp" srcset="/christmas-lights/christmas-lights-1-480.webp 480w, /christmas-lights/christmas-lights-1-800.webp 800w, /christmas-lights/christmas-lights-1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" alt="Two-story brick home with warm white roofline lights, lit shrubs, and a lit front doorway" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></figure>
-      <figure class="gallery-item"><img src="/christmas-lights/christmas-lights-2.webp" srcset="/christmas-lights/christmas-lights-2-480.webp 480w, /christmas-lights/christmas-lights-2-800.webp 800w, /christmas-lights/christmas-lights-2.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" alt="Brick home with warm white C9 lights on every gable at night" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></figure>
-      <figure class="gallery-item"><img src="/christmas-lights/christmas-lights-3.webp" srcset="/christmas-lights/christmas-lights-3-480.webp 480w, /christmas-lights/christmas-lights-3-800.webp 800w, /christmas-lights/christmas-lights-3.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" alt="Two-story brick home with warm white lights along the roofline and front gable" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></figure>
-      <figure class="gallery-item gallery-wide"><img src="/christmas-lights/christmas-lights-4.webp" srcset="/christmas-lights/christmas-lights-4-480.webp 480w, /christmas-lights/christmas-lights-4-800.webp 800w, /christmas-lights/christmas-lights-4.webp 1284w" sizes="(max-width: 900px) 92vw, 790px" alt="Brick home with red, white, and blue roofline lights at night" loading="lazy" decoding="async" width="1284" height="610" onerror="this.closest('figure').remove()"></figure>
-      <figure class="gallery-item"><img src="/christmas-lights/christmas-lights-5.webp" srcset="/christmas-lights/christmas-lights-5-480.webp 480w, /christmas-lights/christmas-lights-5-800.webp 800w, /christmas-lights/christmas-lights-5.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" alt="Close-up of warm white C9 lights on a stone gable and porch roofline at dusk" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></figure>
+      <figure class="gallery-item"><picture><source media="(max-width: 600px)" srcset="/christmas-lights/christmas-lights-1-480.webp" type="image/webp"><img src="/christmas-lights/christmas-lights-1.webp" srcset="/christmas-lights/christmas-lights-1-480.webp 480w, /christmas-lights/christmas-lights-1-800.webp 800w, /christmas-lights/christmas-lights-1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" alt="Two-story brick home with warm white roofline lights, lit shrubs, and a lit front doorway" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></picture></figure>
+      <figure class="gallery-item"><picture><source media="(max-width: 600px)" srcset="/christmas-lights/christmas-lights-2-480.webp" type="image/webp"><img src="/christmas-lights/christmas-lights-2.webp" srcset="/christmas-lights/christmas-lights-2-480.webp 480w, /christmas-lights/christmas-lights-2-800.webp 800w, /christmas-lights/christmas-lights-2.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" alt="Brick home with warm white C9 lights on every gable at night" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></picture></figure>
+      <figure class="gallery-item"><picture><source media="(max-width: 600px)" srcset="/christmas-lights/christmas-lights-3-480.webp" type="image/webp"><img src="/christmas-lights/christmas-lights-3.webp" srcset="/christmas-lights/christmas-lights-3-480.webp 480w, /christmas-lights/christmas-lights-3-800.webp 800w, /christmas-lights/christmas-lights-3.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" alt="Two-story brick home with warm white lights along the roofline and front gable" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></picture></figure>
+      <figure class="gallery-item gallery-wide"><picture><source media="(max-width: 600px)" srcset="/christmas-lights/christmas-lights-4-480.webp" type="image/webp"><img src="/christmas-lights/christmas-lights-4.webp" srcset="/christmas-lights/christmas-lights-4-480.webp 480w, /christmas-lights/christmas-lights-4-800.webp 800w, /christmas-lights/christmas-lights-4.webp 1284w" sizes="(max-width: 900px) 92vw, 790px" alt="Brick home with red, white, and blue roofline lights at night" loading="lazy" decoding="async" width="1284" height="610" onerror="this.closest('figure').remove()"></picture></figure>
+      <figure class="gallery-item"><picture><source media="(max-width: 600px)" srcset="/christmas-lights/christmas-lights-5-480.webp" type="image/webp"><img src="/christmas-lights/christmas-lights-5.webp" srcset="/christmas-lights/christmas-lights-5-480.webp 480w, /christmas-lights/christmas-lights-5-800.webp 800w, /christmas-lights/christmas-lights-5.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" alt="Close-up of warm white C9 lights on a stone gable and porch roofline at dusk" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></picture></figure>
     </div>
   </div>
 </section>
@@ -1969,7 +1972,7 @@ form button:disabled { opacity: .7; cursor: wait; }
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="logo" aria-label="Odyssey Lawn Care"><img src="/header-logo-528.webp" alt="Odyssey Lawn Care" width="528" height="176" loading="lazy" decoding="async"></a>
+        <a href="/" class="logo" aria-label="Odyssey Lawn Care"><img src="/header-logo-300.webp" srcset="/header-logo-300.webp 300w, /header-logo-528.webp 528w" sizes="162px" alt="Odyssey Lawn Care" width="300" height="100" loading="lazy" decoding="async"></a>
         <p>Reliable, professional lawn care for Southaven and Olive Branch homeowners. Southaven-based, built for the long haul.</p>
       </div>
       <div class="footer-col">
