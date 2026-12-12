@@ -936,7 +936,16 @@ main > section.contact-main { content-visibility: visible; padding-top: clamp(2.
   .contact-action-boxes { grid-template-columns: 1fr; gap: 10px; }
   .hero-action-box { min-height: 62px; padding: 12px 15px; }
 }
-</style></head>
+</style><style>
+.contact-method-content { min-width: 0; }
+.contact-method-value, .contact-method-note { overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 480px) {
+  .contact-info-card { padding: 1.5rem 1rem; }
+  .contact-method { gap: 0.5rem; }
+  a.contact-method-value { font-size: 0.9375rem; }
+}
+</style>
+</head>
 <body>
 
 <noscript><style>.site-nav .nav-dropdown-menu[hidden] { display:block!important; }</style></noscript><a class="skip-link" href="#main-content">Skip to main content</a><!-- NAV -->
