@@ -1215,10 +1215,12 @@ form button:disabled { opacity: .7; cursor: wait; }
 .compact-estimate .form-field input, .compact-estimate .form-field select, .compact-estimate .form-field textarea { box-sizing: border-box; display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 10px 11px; border: 1px solid #B9B8AE; border-radius: 7px; background-color: white; color: #1A1814; font-family: 'Inter', 'Inter Fallback', sans-serif; font-size: 16px; line-height: 1.35; }
 .compact-estimate .form-field input::placeholder, .compact-estimate .form-field textarea::placeholder { color: #68655C; opacity: 1; }
 .compact-estimate .form-field select { padding-right: 30px; }
-.compact-estimate .form-field textarea { min-height: 76px; height: 76px; resize: vertical; }
-.compact-estimate .compact-notes { margin: 0; padding: 0; }
-.compact-estimate .compact-notes summary { color: #1F3A24; font-size: 14px; line-height: 1.5; cursor: pointer; padding: 8px 0; }
-.compact-estimate .compact-notes[open] summary { margin-bottom: 4px; }
+.compact-estimate .form-field textarea { min-height: 64px; height: 64px; resize: vertical; }
+.compact-estimate .compact-consent { display: flex; align-items: flex-start; gap: 8px; margin: 2px 0 0; }
+.compact-estimate .compact-consent input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 2px 0 0; accent-color: #1F3A24; cursor: pointer; }
+.compact-estimate .compact-consent label { color: #514C40; font-size: 13px; font-weight: 400; line-height: 1.45; margin: 0; cursor: pointer; }
+.compact-estimate .compact-consent a { color: #1F3A24; text-decoration: underline; text-underline-offset: 2px; }
+.compact-estimate .compact-consent a:hover { color: #0E1F14; }
 .compact-estimate .compact-submit { display: block; width: 100%; min-height: 48px; border: 0; border-radius: 8px; padding: 12px 16px; margin: 0; color: white; background: #1F3A24; font-family: 'Inter', 'Inter Fallback', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.4; cursor: pointer; }
 .compact-estimate .compact-submit:hover { background: #0E1F14; }
 .compact-estimate .odyssey-form-note { color: #514C40; font-size: 12px; line-height: 1.4; margin: 0; }
@@ -1353,7 +1355,6 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
   .compact-estimate .compact-row { column-gap: 10px; }
   .compact-estimate .form-field input, .compact-estimate .form-field select { padding-inline: 9px; }
   .compact-estimate .form-field select { padding-right: 22px; text-overflow: ellipsis; }
-  .compact-estimate .compact-notes summary { min-height: 44px; padding-block: 11px; }
   .mobile-cta-bar {
     display: flex; position: fixed; inset: auto 0 0; z-index: 99; gap: 10px;
     padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
@@ -1382,8 +1383,6 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
   .estimate-hero .page-hero-sub { line-height: 1.35; }
   .compact-estimate form { gap: 6px; }
   .compact-estimate .form-field label { margin-bottom: 3px; }
-  .compact-estimate .compact-notes { margin-block: -4px; }
-  .compact-estimate .compact-notes[open] { margin-bottom: 0; }
 }
 </style>
 </head>
@@ -1459,8 +1458,8 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
       <h1><span class="phone-only">Leaf &amp; yard <em>cleanup</em></span> <span class="wide-only">A clean yard <em>in one visit.</em></span></h1>
       <p class="page-hero-sub"><span class="phone-only">We clear your lawn and beds, then haul away the leaves and debris.</span> <span class="wide-only">Spring and fall cleanups for Southaven and Olive Branch homeowners. Leaves, debris, dead growth — all hauled away. Your property reset in a single visit.</span></p>
     </div>
-  <div id="quote" tabindex="-1" class="compact-estimate" data-mobile-estimate=""><h2 class="compact-estimate-title">Get your free estimate.</h2><p class="compact-estimate-sub" title="Quote replies: Monday–Friday, 8 a.m.–5 p.m.">Usually within 2 business hours.</p><p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><form id="quoteForm" action="https://formspree.io/f/mbdqkonp" method="POST" data-odyssey-form="quote" data-form-name="leaf_cleanup_quote" data-page-name="Leaf Cleanup Service Page" data-scroll-target="quote" aria-describedby="form-status">
-<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">            <input type="hidden" name="page" value="Leaf Cleanup Service Page">
+  <div id="quote" tabindex="-1" class="compact-estimate" data-mobile-estimate=""><h2 class="compact-estimate-title">Get your free estimate.</h2><p class="compact-estimate-sub" title="Quote replies: Monday–Friday, 8 a.m.–5 p.m.">Firm price — usually within 2 business hours. No home visit needed.</p><p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><form id="quoteForm" action="https://formspree.io/f/mbdqkonp" method="POST" data-odyssey-form="quote" data-form-name="leaf_cleanup_quote" data-page-name="Leaf Cleanup Service Page" data-scroll-target="quote" aria-describedby="form-status">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">            <input type="hidden" name="page" value="Leaf Cleanup Service Page"><input type="hidden" name="service" value="Leaf &amp; Yard Cleanup">
 
             <div class="compact-row"><div class="form-field">
                 <label for="q-first-name">First Name</label>
@@ -1475,8 +1474,8 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
                 <input type="tel" id="q-phone" name="phone" required autocomplete="tel" placeholder="(662) 555-0100" aria-describedby="q-phone-error" inputmode="tel" pattern="\s*(?:\+?1[ .\-]?)?(?:\([0-9]{3}\)|[0-9]{3})[ .\-]?[0-9]{3}[ .\-]?[0-9]{4}\s*" title="Enter a 10-digit US phone number, with an optional +1 country code.">
               <small id="q-phone-error" class="odyssey-field-error" hidden=""></small></div>
               <div class="form-field">
-                <label for="q-email">Email Address</label>
-                <input type="email" id="q-email" name="email" required autocomplete="email" placeholder="you@site.com" aria-describedby="q-email-error">
+                <label for="q-email">Email (optional)</label>
+                <input type="email" id="q-email" name="email" autocomplete="email" placeholder="you@site.com" aria-describedby="q-email-error">
               <small id="q-email-error" class="odyssey-field-error" hidden=""></small></div>
             </div><div class="form-field">
               <label for="q-address">Service Address</label>
@@ -1484,22 +1483,9 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
             <small id="q-address-error" class="odyssey-field-error" hidden=""></small></div>
 
             <div class="form-field">
-              <label for="q-service">What do you need?</label>
-              <select id="q-service" name="service" required aria-describedby="q-service-error">
-              <option value="">Select a service</option>
-              <option value="Fall Cleanup">Fall Cleanup</option>
-              <option value="Spring Cleanup">Spring Cleanup</option>
-              <option value="One-Time / Storm Cleanup">One-Time / Storm Cleanup</option>
-              <option value="Both Spring &amp; Fall">Both Spring &amp; Fall</option>
-              </select>
-            <small id="q-service-error" class="odyssey-field-error" hidden=""></small></div>
-
-            <details class="compact-notes"><summary>Add notes (optional)</summary><div class="form-field">
-              <label for="q-notes">Notes <span style="font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0;">(optional)</span></label>
+              <label for="q-notes">What can we help with? (optional)</label>
               <textarea id="q-notes" name="notes" placeholder="Lot size, gate codes, or anything else we should know?" aria-describedby="q-notes-error" rows="2"></textarea>
-            <small id="q-notes-error" class="odyssey-field-error" hidden=""></small></div>
-
-            </details><button type="submit" class="compact-submit">Get My Estimate</button><p class="odyssey-form-note">We’ll contact you by text, phone, or email about your estimate.</p></form>
+            <small id="q-notes-error" class="odyssey-field-error" hidden=""></small></div><div class="compact-consent"><input type="checkbox" id="q-sms-consent" name="sms_consent" value="yes"><label for="q-sms-consent">No spam. I agree to receive text messages about my estimate. <a href="/privacy/">Privacy Policy</a></label></div><button type="submit" class="compact-submit">Get My Estimate</button><p class="odyssey-form-note">We’ll contact you by text, phone, or email about your estimate.</p></form>
         <div class="quote-form-success" id="formSuccess" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
             <div class="quote-form-success-icon">✓</div>
             <h3>Got it, thanks!</h3>
@@ -2001,9 +1987,9 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
     const submit = form.querySelector('button[type="submit"]');
     const originalButtonText = submit.textContent;
     const phone = form.elements.namedItem('phone');
-    const fields = [...form.querySelectorAll('input:not([type="hidden"]), select, textarea')];
+    const fields = [...form.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]), select, textarea')];
     let sending = false;
-    // Keep keyboard focus and newly opened notes clear of the fixed contact bar.
+    // Keep keyboard focus clear of the fixed contact bar.
     const phoneLayout = window.matchMedia('(max-width: 720px)');
     function revealControl(control) {
       if (phoneLayout.matches) control.scrollIntoView({ block: 'nearest', behavior: 'instant' });
@@ -2014,8 +2000,6 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
         requestAnimationFrame(() => { if (document.activeElement === field) revealControl(field); });
       }
     });
-    const notes = form.querySelector('.compact-notes');
-    notes?.addEventListener('toggle', () => { if (notes.open) revealControl(notes); });
 
     function setStatus(message, error = false) {
       status.textContent = message;
@@ -2027,6 +2011,10 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
         const value = field.value.trim(), digits = value.replace(/\D/g, '');
         const valid = /^[+\d() .-]+$/.test(value) && /^(?:1)?\d{10}$/.test(digits) && (!value.includes('+') || /^\+1/.test(value));
         if (!valid) field.setCustomValidity('Enter a 10-digit US phone number, with an optional +1 country code.');
+      } else if (field.type === 'email' && field.value.trim()) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim())) {
+          field.setCustomValidity('Enter a valid email address, or leave this blank.');
+        }
       } else if (field.required && field.value && !field.value.trim()) {
         field.setCustomValidity('Please enter a value, not just spaces.');
       } else if (field.name === 'address' && field.value.trim() && field.value.trim().length < 6) {
