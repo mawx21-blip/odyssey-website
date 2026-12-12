@@ -519,6 +519,58 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
   .site-nav .header-phone-main { gap: 5px; }
   .site-nav .header-phone strong { font-size: clamp(15px, 4.1vw, 21px); letter-spacing: -0.04em; }
 }
+/* Chunk 4: Cleaner About hero with Call/Text action boxes and bottom quote CTA. */
+.about-hero { padding: clamp(3.5rem, 6.5vw, 5.5rem) 0 clamp(3.5rem, 6vw, 5rem); }
+.about-hero :focus-visible { outline-color: white; }
+.about-hero-inner { margin: 0; max-width: 720px; text-align: left; }
+.about-hero h1 { font-size: clamp(2.125rem, 4.4vw, 3.5rem); margin-bottom: 1.125rem; }
+.about-hero-sub { margin: 0 0 1.75rem; max-width: 600px; }
+.hero-action-boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 560px; }
+.hero-action-box { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 16px; border-radius: 10px; text-decoration: none; font-family: var(--sans); border: 2px solid transparent; transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease; }
+.hero-action-icon { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; transition: background-color 0.18s ease, color 0.18s ease; }
+.hero-action-copy { display: flex; flex-direction: column; min-width: 0; }
+.hero-action-title { font-size: 1rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.hero-action-sub { font-size: 0.8125rem; font-weight: 600; line-height: 1.3; margin-top: 2px; }
+.hero-action-box.is-call { background: #A65326; border-color: #A65326; color: #FFFFFF; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); }
+.hero-action-box.is-call .hero-action-icon { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
+.hero-action-box.is-call .hero-action-sub { color: rgba(255, 255, 255, 0.92); }
+.hero-action-box.is-call:hover { background: #8D431E; border-color: #8D431E; color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); }
+.hero-action-box.is-text { background: rgba(14, 31, 20, 0.62); border-color: rgba(255, 255, 255, 0.85); color: #FFFFFF; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hero-action-box.is-text .hero-action-icon { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+.hero-action-box.is-text .hero-action-sub { color: rgba(255, 255, 255, 0.88); }
+.hero-action-box.is-text:hover { background: #F9F3EE; border-color: #F9F3EE; color: #0E1F14; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+.hero-action-box.is-text:hover .hero-action-icon { background: rgba(31, 58, 36, 0.12); color: #1F3A24; }
+.hero-action-box.is-text:hover .hero-action-sub { color: #3F5A2E; }
+.final-cta { text-align: left; }
+.final-cta-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 460px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; position: relative; z-index: 1; }
+.final-cta-copy { max-width: 560px; }
+.final-cta-copy .eyebrow { color: #B8C9A7; margin-bottom: 0.875rem; display: inline-block; }
+.final-cta-copy h2 { color: #FAF7F0; margin-bottom: 1rem; }
+.final-cta-copy > p { color: #DCE3D1; font-size: 1.0625rem; line-height: 1.6; margin-bottom: 1.75rem; opacity: 0.95; }
+.final-cta .final-cta-ctas { justify-content: flex-start; }
+.final-cta .compact-estimate { max-width: 460px; width: 100%; justify-self: end; text-align: left; }
+.final-cta .compact-estimate p { opacity: 1; }
+.final-cta .compact-estimate .compact-estimate-sub { color: #514C40; font-size: 14px; margin: 0 0 16px; }
+.final-cta .compact-estimate .odyssey-form-note { color: #514C40; font-size: 12px; margin: 0; }
+.final-cta .compact-estimate .form-status { color: #0E1F14; font-size: 15px; margin: 0; }
+.final-cta .compact-estimate .form-status:not(:empty) { margin: 12px 0; }
+.final-cta .compact-estimate .form-status.is-error { color: #8A261C; }
+.final-cta .compact-estimate :focus-visible { outline-color: #1F3A24; }
+.compact-estimate .hero-form-success-icon { width: 52px; height: 52px; border-radius: 50%; background: #EEF1E8; color: #3F5A2E; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.875rem; font-size: 1.5rem; font-weight: 700; }
+.compact-estimate #formSuccess.active { text-align: center; }
+@media (max-width: 900px) {
+  .final-cta-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .final-cta-copy { max-width: none; }
+  .final-cta .compact-estimate { max-width: none; justify-self: stretch; }
+}
+@media (max-width: 720px) {
+  .about-hero { padding: 2rem 0 2.5rem; }
+  .hero-action-boxes { max-width: none; }
+}
+@media (max-width: 560px) {
+  .hero-action-boxes { grid-template-columns: 1fr; gap: 10px; }
+  .hero-action-box { min-height: 62px; padding: 12px 15px; }
+}
 </style></head>
 <body>
 
@@ -569,7 +621,7 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
   <div class="header-actions"><a href="tel:+16627330133" class="header-phone" aria-label="Call or text (662) 733-0133"><span class="header-tagline">LAWN CARE · LANDSCAPING · LIGHTS</span><span class="header-phone-main"><span class="header-phone-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.4 2.3a15 15 0 0 0 6.1 6.1L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></span><strong>(662) 733-0133</strong></span><span class="header-phone-label">CALL OR TEXT</span></a><a href="#quote" class="header-cta">Get Estimate</a></div></div>
 </nav>
 
-<main id="main-content" tabindex="-1"><section class="about-hero estimate-hero">
+<main id="main-content" tabindex="-1"><section class="about-hero">
   <div class="about-hero-bg">
     <picture>
       <source type="image/avif" srcset="/hero-image-768.avif 768w, /hero-image-1200.avif 1200w, /hero-image.avif 1600w" sizes="100vw">
@@ -577,7 +629,7 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
     </picture>
   </div>
   <div class="container">
-    <div class="estimate-hero-grid"><div class="about-hero-inner estimate-hero-copy">
+    <div class="about-hero-inner">
       <div class="breadcrumbs">
         <a href="/">Home</a>
         <span class="sep">/</span>
@@ -588,44 +640,24 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
       <p class="about-hero-sub">
         Southaven-based. Owner-operated. Same team, same day, every week in Southaven and Olive Branch. 190+ homes.
       </p>
-      <div class="about-hero-ctas">
-        <a href="/contact-us/#quote" class="btn btn-terracotta">Get My Free Estimate</a>
-        <a href="sms:+16627330133?body=Hi,%20my%20name%20is%20_____.%20I%27d%20like%20a%20lawn%20care%20quote.%20My%20address%20is:" class="btn btn-forest">💬 Text (662) 733-0133</a>
+      <div class="hero-action-boxes">
+        <a href="tel:+16627330133" class="hero-action-box is-call" aria-label="Call (662) 733-0133">
+          <span class="hero-action-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.4 2.3a15 15 0 0 0 6.1 6.1L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></span>
+          <span class="hero-action-copy">
+            <span class="hero-action-title">Call (662) 733-0133</span>
+            <span class="hero-action-sub">We'll Answer <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a href="sms:+16627330133?body=Hi,%20my%20name%20is%20_____.%20I%27d%20like%20a%20lawn%20care%20quote.%20My%20address%20is:" class="hero-action-box is-text" aria-label="Text us for a lawn care quote">
+          <span class="hero-action-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-6 4v-4.2A3 3 0 0 1 2 15V7a3 3 0 0 1 3-3Z"/><path d="M7 9h10M7 13h6"/></svg></span>
+          <span class="hero-action-copy">
+            <span class="hero-action-title">Text (662) 733-0133</span>
+            <span class="hero-action-sub">We'll Respond <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
       </div>
     </div>
-  <div id="quote" tabindex="-1" class="compact-estimate" data-mobile-estimate=""><h2 class="compact-estimate-title">Get your free estimate.</h2><p class="compact-estimate-sub" title="Quote replies: Monday–Friday, 8 a.m.–5 p.m.">Firm price — usually within 2 business hours. No home visit needed.</p><p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><form id="quoteForm" action="https://formspree.io/f/mbdqkonp" method="POST" data-odyssey-form="quote" data-form-name="about_us_quote" data-page-name="About Odyssey Lawn Care | Southaven, MS Lawn Care Company" data-scroll-target="quote" aria-describedby="form-status">
-<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"><input type="hidden" name="page" value="About Odyssey Lawn Care | Southaven, MS Lawn Care Company"><input type="hidden" name="service" value="General Estimate"><div class="compact-row"><div class="form-field">
-                <label for="q-first-name">First Name</label>
-                <input type="text" id="q-first-name" name="first_name" required autocomplete="given-name" aria-describedby="q-first-name-error">
-              <small id="q-first-name-error" class="odyssey-field-error" hidden=""></small></div>
-              <div class="form-field">
-                <label for="q-last-name">Last Name</label>
-                <input type="text" id="q-last-name" name="last_name" required autocomplete="family-name" aria-describedby="q-last-name-error">
-              <small id="q-last-name-error" class="odyssey-field-error" hidden=""></small></div>
-            </div><div class="compact-row"><div class="form-field">
-                <label for="q-phone">Phone</label>
-                <input type="tel" id="q-phone" name="phone" required autocomplete="tel" placeholder="(662) 555-0100" aria-describedby="q-phone-error" inputmode="tel" pattern="\s*(?:\+?1[ .\-]?)?(?:\([0-9]{3}\)|[0-9]{3})[ .\-]?[0-9]{3}[ .\-]?[0-9]{4}\s*" title="Enter a 10-digit US phone number, with an optional +1 country code.">
-              <small id="q-phone-error" class="odyssey-field-error" hidden=""></small></div>
-              <div class="form-field">
-                <label for="q-email">Email (optional)</label>
-                <input type="email" id="q-email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="q-email-error">
-              <small id="q-email-error" class="odyssey-field-error" hidden=""></small></div>
-            </div><div class="form-field">
-              <label for="q-address">Service Address</label>
-              <input type="text" id="q-address" name="address" required autocomplete="street-address" placeholder="123 Main St, Southaven, MS" aria-describedby="q-address-error" minlength="6">
-            <small id="q-address-error" class="odyssey-field-error" hidden=""></small></div>
-
-            <div class="form-field">
-              <label for="q-notes">What can we help with? (optional)</label>
-              <textarea id="q-notes" name="notes" placeholder="Anything specific you'd like us to know?" aria-describedby="q-notes-error" rows="2"></textarea>
-            <small id="q-notes-error" class="odyssey-field-error" hidden=""></small></div><div class="compact-consent"><input type="checkbox" id="q-sms-consent" name="sms_consent" value="yes"><label for="q-sms-consent">No spam. I agree to receive text messages about my estimate. <a href="/privacy/">Privacy Policy</a></label></div><button type="submit" class="compact-submit">Get My Estimate</button><p class="odyssey-form-note">We’ll contact you by text, phone, or email about your estimate.</p></form>
-        <div class="hero-form-success" id="formSuccess" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
-            <div class="hero-form-success-icon">✓</div>
-            <h3>Got it, thanks!</h3>
-            <p>We'll text you back at the number you provided, usually within 2 business hours.</p>
-          </div>
-
-          </div></div></div>
+  </div>
 </section>
 
 <section class="problem">
@@ -782,14 +814,72 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
 
 <section class="final-cta">
   <div class="container">
-    <div class="final-cta-inner">
-      <div class="eyebrow">Ready When You Are</div>
-      <h2>Let's make your lawn <em>someone else's problem.</em></h2>
-      <p>Text us your address and we'll send a firm quote within 2 business hours. No pressure, no sales pitch.</p>
+    <div class="final-cta-grid">
+      <div class="final-cta-copy">
+        <div class="eyebrow">Ready When You Are</div>
+        <h2>Let's make your lawn <em>someone else's problem.</em></h2>
+        <p>Send us your address using the form, or call or text us directly. We'll send a firm quote within 2 business hours. No pressure, no sales pitch.</p>
 
-      <div class="final-cta-ctas">
-        <a href="sms:+16627330133?body=Hi,%20my%20name%20is%20_____.%20I%27d%20like%20a%20lawn%20care%20quote.%20My%20address%20is:" class="btn btn-terracotta">💬 Text (662) 733-0133</a>
-        <a href="/contact-us/" class="btn btn-glass">Contact Us</a>
+        <div class="final-cta-ctas">
+          <a href="tel:+16627330133" class="btn btn-terracotta">Call (662) 733-0133</a>
+          <a href="sms:+16627330133?body=Hi,%20my%20name%20is%20_____.%20I%27d%20like%20a%20lawn%20care%20quote.%20My%20address%20is:" class="btn btn-glass">Text (662) 733-0133</a>
+        </div>
+      </div>
+
+      <div id="quote" tabindex="-1" class="compact-estimate">
+        <h3 class="compact-estimate-title">Get your free estimate.</h3>
+        <p class="compact-estimate-sub" title="Quote replies: Monday–Friday, 8 a.m.–5 p.m.">Firm price — usually within 2 business hours. No home visit needed.</p>
+        <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+        <form id="quoteForm" action="https://formspree.io/f/mbdqkonp" method="POST" data-odyssey-form="quote" data-form-name="about_us_quote" data-page-name="About Odyssey Lawn Care | Southaven, MS Lawn Care Company" data-scroll-target="quote" aria-describedby="form-status">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="page" value="About Odyssey Lawn Care | Southaven, MS Lawn Care Company">
+          <input type="hidden" name="service" value="General Estimate">
+          <div class="compact-row">
+            <div class="form-field">
+              <label for="q-first-name">First Name</label>
+              <input type="text" id="q-first-name" name="first_name" required autocomplete="given-name" aria-describedby="q-first-name-error">
+              <small id="q-first-name-error" class="odyssey-field-error" hidden=""></small>
+            </div>
+            <div class="form-field">
+              <label for="q-last-name">Last Name</label>
+              <input type="text" id="q-last-name" name="last_name" required autocomplete="family-name" aria-describedby="q-last-name-error">
+              <small id="q-last-name-error" class="odyssey-field-error" hidden=""></small>
+            </div>
+          </div>
+          <div class="compact-row">
+            <div class="form-field">
+              <label for="q-phone">Phone</label>
+              <input type="tel" id="q-phone" name="phone" required autocomplete="tel" placeholder="(662) 555-0100" aria-describedby="q-phone-error" inputmode="tel" pattern="\s*(?:\+?1[ .\-]?)?(?:\([0-9]{3}\)|[0-9]{3})[ .\-]?[0-9]{3}[ .\-]?[0-9]{4}\s*" title="Enter a 10-digit US phone number, with an optional +1 country code.">
+              <small id="q-phone-error" class="odyssey-field-error" hidden=""></small>
+            </div>
+            <div class="form-field">
+              <label for="q-email">Email (optional)</label>
+              <input type="email" id="q-email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="q-email-error">
+              <small id="q-email-error" class="odyssey-field-error" hidden=""></small>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="q-address">Service Address</label>
+            <input type="text" id="q-address" name="address" required autocomplete="street-address" placeholder="123 Main St, Southaven, MS" aria-describedby="q-address-error" minlength="6">
+            <small id="q-address-error" class="odyssey-field-error" hidden=""></small>
+          </div>
+          <div class="form-field">
+            <label for="q-notes">What can we help with? (optional)</label>
+            <textarea id="q-notes" name="notes" placeholder="Anything specific you'd like us to know?" aria-describedby="q-notes-error" rows="2"></textarea>
+            <small id="q-notes-error" class="odyssey-field-error" hidden=""></small>
+          </div>
+          <div class="compact-consent">
+            <input type="checkbox" id="q-sms-consent" name="sms_consent" value="yes">
+            <label for="q-sms-consent">No spam. I agree to receive text messages about my estimate. <a href="/privacy/">Privacy Policy</a></label>
+          </div>
+          <button type="submit" class="compact-submit">Get My Estimate</button>
+          <p class="odyssey-form-note">We’ll contact you by text, phone, or email about your estimate.</p>
+        </form>
+        <div class="hero-form-success" id="formSuccess" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
+          <div class="hero-form-success-icon">✓</div>
+          <h3>Got it, thanks!</h3>
+          <p>We'll text you back at the number you provided, usually within 2 business hours.</p>
+        </div>
       </div>
     </div>
   </div>
