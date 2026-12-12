@@ -26,7 +26,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     /* Soft, natural palette inspired by the land */
@@ -47,7 +47,7 @@
     --hero-image: url('hero-image.jpg');
     --michael-image: url('michael-image.jpg');
 
-    --display: 'Fraunces', 'Times New Roman', serif;
+    --display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
@@ -73,7 +73,7 @@
     color: var(--forest-ink);
   }
 
-  h1 { font-size: clamp(2.75rem, 6vw, 5rem); font-variation-settings: "SOFT" 50, "WONK" 0; }
+  h1 { font-size: clamp(2.75rem, 6vw, 5rem); }
   h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
   h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); }
 
@@ -255,7 +255,6 @@
   }
 
   .hero h1 em {
-    font-style: italic;
     color: var(--terracotta);
     font-weight: 400;
   }
@@ -1082,7 +1081,6 @@
 
   .about-signature {
     font-family: var(--display);
-    font-style: italic;
     font-size: 1.375rem;
     color: var(--forest-ink);
     margin-top: 1.5rem;
@@ -1154,7 +1152,6 @@
     border-top: 1px solid var(--line);
     font-size: 0.9375rem !important;
     color: var(--muted) !important;
-    font-style: italic;
   }
 
   /* ==================== FAQ ==================== */
@@ -1268,7 +1265,6 @@
 
   .final-cta h2 {
     color: var(--cream);
-    font-style: italic;
     margin-bottom: 1.5rem;
   }
 
