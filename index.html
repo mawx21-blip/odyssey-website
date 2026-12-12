@@ -3,36 +3,27 @@
 <head><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- SEASONAL (Christmas lights). In January, restore the lawn-care title and description:
-     <title>Lawn Care in Southaven, MS | From $50/Cut | Odyssey Lawn Care</title>
-     <meta name="description" content="Lawn care in Southaven &amp; Olive Branch, MS. Mowing from $50/cut, mulch, trimming &amp; cleanups. Text for a quote, usually within 2 business hours.">
-     and set og:title / twitter:title back to: Lawn Care in Southaven, MS | Odyssey Lawn Care -->
-<title>Christmas Lights Southaven MS | From $595 | Odyssey</title>
-<meta name="description" content="Christmas light installation in Southaven &amp; Olive Branch, MS. Our lights, hung, maintained, taken down and stored. Starting at $595. Free quote.">
+<title>Lawn Care in Southaven &amp; Olive Branch, MS | Odyssey Lawn Care</title>
+<meta name="description" content="Weekly and biweekly mowing from $50 per cut in Southaven and Olive Branch, MS. Get a free estimate for mowing, mulch, hedge trimming or leaf cleanup.">
 <link rel="canonical" href="https://odysseylawncarellc.com/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<!-- Hero photo preloads. Each must stay identical to its <source> in .hero-bg (same files, same sizes), or the photo downloads twice. -->
-<link rel="preload" as="image" type="image/avif" media="(max-width: 540px)" imagesrcset="/christmas-lights/christmas-lights-hero-mobile-405.avif 405w, /christmas-lights/christmas-lights-hero-mobile-540.avif 540w, /christmas-lights/christmas-lights-hero-mobile-810.avif 810w" imagesizes="42.18vw" fetchpriority="high">
-<link rel="preload" as="image" type="image/avif" media="not all and (max-width: 540px)" imagesrcset="/christmas-lights/christmas-lights-hero-960.avif 960w, /christmas-lights/christmas-lights-hero-1280.avif 1280w, /christmas-lights/christmas-lights-hero.avif 1920w" imagesizes="100vw" fetchpriority="high">
-<!-- Hold the first paint until the whole estimate form has arrived (#formSuccess is the element right after it).
-     On phones the form sits above the headline, so painting half a form made the headline jump down. -->
-<link rel="expect" href="#formSuccess" blocking="render">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/hero-image-768.avif 768w, /hero-image-1200.avif 1200w, /hero-image.avif 1600w" imagesizes="100vw" fetchpriority="high">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://odysseylawncarellc.com/">
-<meta property="og:title" content="Christmas Lights in Southaven, MS | From $595 | Odyssey Lawn Care">
-<meta property="og:description" content="From $595 in Southaven &amp; Olive Branch, MS. 2026 installs are nearly full. Send a request and we'll let you know if a spot opens, or get first dibs on 2027.">
-<meta property="og:image" content="https://odysseylawncarellc.com/christmas-lights/christmas-lights-share.jpg">
+<meta property="og:title" content="Lawn Care in Southaven &amp; Olive Branch, MS | Odyssey Lawn Care">
+<meta property="og:description" content="Weekly and biweekly mowing from $50 per cut in Southaven and Olive Branch, MS. Get a free estimate for mowing, mulch, hedge trimming or leaf cleanup.">
+<meta property="og:image" content="https://odysseylawncarellc.com/og-share.jpg">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Christmas Lights in Southaven, MS | From $595 | Odyssey Lawn Care">
-<meta name="twitter:description" content="From $595 in Southaven &amp; Olive Branch, MS. 2026 installs are nearly full. Send a request and we'll let you know if a spot opens, or get first dibs on 2027.">
-<meta name="twitter:image" content="https://odysseylawncarellc.com/christmas-lights/christmas-lights-share.jpg">
+<meta name="twitter:title" content="Lawn Care in Southaven &amp; Olive Branch, MS | Odyssey Lawn Care">
+<meta name="twitter:description" content="Weekly and biweekly mowing from $50 per cut in Southaven and Olive Branch, MS. Get a free estimate for mowing, mulch, hedge trimming or leaf cleanup.">
+<meta name="twitter:image" content="https://odysseylawncarellc.com/og-share.jpg">
 
 <!-- Schema.org structured data -->
 <script type="application/ld+json">
@@ -331,7 +322,6 @@
     --ink: #1A1814;
     --muted: #6B6557;
     --line: #E3DDCE;
-    --hero-image: url('hero-image.webp');
     --michael-image: url('michael-image.webp');
 
     --display: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
@@ -475,10 +465,16 @@
   .hero-bg {
     position: absolute;
     inset: 0;
-    background-image: var(--hero-image);
-    background-size: cover;
-    background-position: center 40%;
     z-index: -2;
+  }
+
+  .hero-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
   }
 
   .hero-bg::after {
@@ -487,10 +483,10 @@
     inset: 0;
     background:
       linear-gradient(90deg,
-        rgba(14, 31, 20, 0.88) 0%,
-        rgba(14, 31, 20, 0.72) 40%,
-        rgba(14, 31, 20, 0.4) 70%,
-        rgba(14, 31, 20, 0.2) 100%
+        rgba(14, 31, 20, 0.94) 0%,
+        rgba(14, 31, 20, 0.78) 42%,
+        rgba(14, 31, 20, 0.43) 67%,
+        rgba(14, 31, 20, 0.25) 100%
       );
     z-index: 1;
   }
@@ -543,7 +539,7 @@
 
   .hero h1 em {
     font-style: italic;
-    color: var(--terracotta);
+    color: #ffbb82;
     font-weight: 400;
   }
 
@@ -1776,7 +1772,7 @@ footer :focus-visible, .hero :focus-visible, .page-hero :focus-visible, .lp-hero
 .form-field [aria-invalid="true"] { border-color: #8A261C; }
 form button:disabled { opacity: .7; cursor: wait; }
 .hero .btn-primary, .lp-submit { background: #A55524; color: white; }
-.hero h1 em, .page-hero h1 em, .lp-hero h1 em, .about-hero h1 em, .final-cta h2 em, .lp-final-cta h2 em { color: #C76D3B; }
+.page-hero h1 em, .lp-hero h1 em, .about-hero h1 em, .final-cta h2 em, .lp-final-cta h2 em { color: #C76D3B; }
 .hero .btn-primary:hover, .lp-submit:hover { background: #8D431E; color: white; }
 .mobile-cta-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 .mobile-cta-bar a { min-height: 48px; }
@@ -1872,8 +1868,7 @@ form button:disabled { opacity: .7; cursor: wait; }
   .site-nav .header-phone-label { display: none; }
   .site-nav .header-phone strong { font-size: clamp(17px, 4vw, 24px); letter-spacing: -.05em; }
   .estimate-hero { padding: 16px 0 32px; }
-  .estimate-hero .estimate-hero-grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
-  .estimate-hero [data-mobile-estimate] { order: -1; }
+  .estimate-hero .estimate-hero-grid { grid-template-columns: minmax(0,1fr); gap: 18px; }
   .compact-estimate { justify-self: stretch; max-width: none; padding: 18px; }
   .estimate-hero h1 { font-size: clamp(34px,8vw,48px); }
 }
@@ -1887,52 +1882,33 @@ main > section:not(:first-of-type) {
   contain-intrinsic-size: auto 600px;
 }
 </style>
-<style id="holiday-home">
-/* Seasonal homepage: night-blue hero and installs strip with C9 bulb strings. Remove this block and the strip in January. */
-:root { --night: #0B1830; --glow: #F5C76A; --snow: #EEF2F8; }
-.hero { background: var(--night); padding-top: clamp(64px, 7vw, 96px); padding-bottom: clamp(48px, 6vw, 80px); }
-/* The hero photo is the <picture> inside .hero-bg (loads first, sized per screen). In January, delete that <picture> and its two preload links in <head> with this block. */
-.hero-bg { background-image: none; }
-.hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-.hero-bg::after { background: linear-gradient(90deg, rgba(8,17,36,.95) 0%, rgba(8,17,36,.80) 45%, rgba(8,17,36,.35) 100%); }
-.hero h1 { font-size: clamp(38px, 4.4vw, 58px); line-height: 1.04; max-width: 15em; text-wrap: balance; margin-bottom: 16px; }
-.hero h1 em { color: var(--glow); text-shadow: 0 0 28px rgba(245,199,106,.45); }
-.hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #C9D4EA; }
-.hero-kicker::before { content: ''; width: 22px; height: 2px; background: var(--glow); border-radius: 2px; flex-shrink: 0; }
-.hero-sub { max-width: 34em; margin-bottom: 24px; }
-.hero-ctas { margin-bottom: 22px; }
-.hero-proof { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 18px; padding: 0; }
+<style id="home-intro">
+.estimate-hero .hero-content { align-self: center; }
+.hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #e6efd9; }
+.hero-kicker::before { content: ''; width: 25px; height: 2px; background: #ffbb82; flex-shrink: 0; }
+.hero h1 { text-wrap: balance; }
+.hero .hero-ctas { margin-bottom: 24px; }
+.hero-proof { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; }
 .hero-proof li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(255,255,255,.88); }
 .hero-proof li + li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.45); margin-right: 10px; }
 .hero-proof .stars { color: #F2C46D; letter-spacing: 1px; font-size: 13px; }
-.hero-lawn { margin: 0; font-size: 14px; color: rgba(255,255,255,.72); }
-.hero-lawn a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
-.compact-estimate { overflow: hidden; padding-top: 0; }
-.estimate-promo { margin: 0 -22px 18px; padding: 10px 22px; background: #9E2B25; color: #fff; font-size: 14px; line-height: 1.4; }
-.estimate-promo strong { color: #FFE3A0; font-weight: 700; }
-.bulb-string { position: absolute; left: 0; right: 0; top: -4px; height: 44px; z-index: 3; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='44' viewBox='0 0 72 44'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23FFE3A0' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23FFE3A0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0 4 Q36 18 72 4' fill='none' stroke='%233a4766' stroke-width='1.6'/%3E%3Ccircle cx='36' cy='26' r='14' fill='url(%23g)'/%3E%3Crect x='33.5' y='9' width='5' height='5.5' rx='1' fill='%231d2433'/%3E%3Cpath d='M36 33 C30.5 27.5 31.2 19 33.4 14.5 L38.6 14.5 C40.8 19 41.5 27.5 36 33 Z' fill='%23FFF0C4'/%3E%3C/svg%3E") repeat-x 0 0 / 72px 44px;
-  animation: bulb-glow 3.6s ease-in-out infinite alternate; }
-@keyframes bulb-glow { from { filter: brightness(.92); } to { filter: brightness(1.12) drop-shadow(0 0 6px rgba(255,214,140,.35)); } }
-.lights-strip { position: relative; background: var(--night); padding: clamp(72px, 8vw, 104px) 0 clamp(48px, 6vw, 72px); }
-.lights-strip-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 24px; }
-.lights-strip .eyebrow { color: var(--glow); margin-bottom: 8px; }
-.lights-strip h2 { color: var(--snow); margin: 0; }
-.lights-strip-grid { display: grid; grid-template-columns: 1fr 1.5fr 1fr; grid-auto-rows: clamp(200px, 22vw, 300px); gap: 14px; }
-.lights-strip-btn { background: var(--glow); color: #0B1830; }
-.lights-strip-btn:hover { background: #FFE3A0; color: #0B1830; transform: translateY(-1px); }
-.lights-strip-grid figure { margin: 0; border-radius: 14px; overflow: hidden; background: #050b17; box-shadow: 0 18px 40px -18px rgba(0,0,0,.7); }
-.lights-strip-grid picture { display: block; width: 100%; height: 100%; }
-.lights-strip-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.lights-strip:not(:has(figure)) .lights-strip-grid { display: none; }
-.promise-note { text-align: center; margin-top: 16px; color: var(--muted); font-size: 15px; }
-@media (max-width: 900px) { .lights-strip-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; } .lights-strip-grid figure { aspect-ratio: 4/3; } .lights-strip-grid figure:nth-child(2) { grid-column: 1 / -1; order: -1; aspect-ratio: 1284/610; } }
-@media (max-width: 720px) {
-  .estimate-promo { margin: 0 -18px 16px; padding: 10px 18px; }
-  .bulb-string { background-size: 56px 34px; height: 34px; }
-  .hero-proof li { font-size: 13px; }
+@media (min-width: 721px) {
+  .hero h1 { font-size: clamp(44px, 5.3vw, 72px); line-height: 1.02; }
+  .hero h1 em { display: block; }
 }
-@media (max-width: 480px) { .lights-strip-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) {
+  .hero-proof li + li::before { display: none; }
+}
+@media (max-width: 960px) {
+  .hero-bg::after { background: linear-gradient(100deg,rgba(14,31,20,.93),rgba(14,31,20,.68)); }
+}
+@media (max-width: 720px) {
+  .hero-bg::after { background: linear-gradient(180deg,rgba(14,31,20,.9),rgba(14,31,20,.74) 28%,rgba(14,31,20,.38)); }
+  .hero-kicker { font-size: 11px; letter-spacing: .085em; margin-bottom: 8px; }
+  .hero h1 { font-size: clamp(31px,8.9vw,44px); margin-bottom: 8px; }
+  .hero .hero-sub { font-size: 16px; line-height: 1.45; margin: 0; }
+  .hero .hero-ctas, .hero .hero-proof, .hero .hero-extra { display: none; }
+}
 </style>
 </head>
 <body>
@@ -1989,35 +1965,33 @@ main > section:not(:first-of-type) {
 <main id="main-content" tabindex="-1">
 <!-- ==================== HERO ==================== -->
 <section class="hero estimate-hero">
-  <!-- Phones get the middle strip of the photo (the only part a tall, narrow hero shows) at the same sharpness as before.
-       42.18vw keeps the choice of small/medium/large file per screen the same as the full-width files at 100vw.
-       If an .avif fails to load, the <img> drops the <source> tags and falls back to the .webp files. -->
-  <div class="hero-bg"><picture><source media="(max-width: 540px)" type="image/avif" srcset="/christmas-lights/christmas-lights-hero-mobile-405.avif 405w, /christmas-lights/christmas-lights-hero-mobile-540.avif 540w, /christmas-lights/christmas-lights-hero-mobile-810.avif 810w" sizes="42.18vw" width="810" height="1080"><source type="image/avif" srcset="/christmas-lights/christmas-lights-hero-960.avif 960w, /christmas-lights/christmas-lights-hero-1280.avif 1280w, /christmas-lights/christmas-lights-hero.avif 1920w" sizes="100vw"><img src="/christmas-lights/christmas-lights-hero.webp" srcset="/christmas-lights/christmas-lights-hero-960.webp 960w, /christmas-lights/christmas-lights-hero-1280.webp 1280w, /christmas-lights/christmas-lights-hero.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" onerror="this.onerror=null;this.parentNode.querySelectorAll('source').forEach(function(s){s.remove()})"></picture></div>
-  <div class="bulb-string top" aria-hidden="true"></div>
+  <div class="hero-bg">
+    <picture>
+      <source type="image/avif" srcset="/hero-image-768.avif 768w, /hero-image-1200.avif 1200w, /hero-image.avif 1600w" sizes="100vw">
+      <img src="/hero-image-1200.webp" srcset="/hero-image-768.webp 768w, /hero-image-1200.webp 1200w, /hero-image.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.previousElementSibling.remove()">
+    </picture>
+  </div>
   <div class="container">
     <div class="hero-grid estimate-hero-grid">
       <div class="hero-content estimate-hero-copy">
-        <p class="hero-kicker">Now booking Christmas lights · Southaven &amp; Olive Branch</p>
-
-        <h1>Christmas lights, <em>without the ladder.</em></h1>
-
-        <p class="hero-sub">The same crew that serves 190+ homes in Southaven and Olive Branch. Our commercial-grade lights, hung, fixed fast if a bulb goes out, taken down in January, and stored for next year. <strong>Starting at $595.</strong></p>
+        <p class="hero-kicker">Southaven &amp; Olive Branch, MS</p>
+        <h1>Lawn care, <em>made easy.</em></h1>
+        <p class="hero-sub"><strong>Mowing from $50 per cut.</strong> Weekly or biweekly visits start in March. <span class="hero-extra">Each cut includes trimming, edging and cleanup. We also handle mulch, hedge trimming and leaf cleanup.</span></p>
 
         <div class="hero-ctas">
-          <a href="/christmas-lights/" class="btn btn-primary">See Christmas lights</a>
-          <a href="sms:+16627330133?body=Hi,%20my%20name%20is%20_____.%20I%27d%20like%20a%20Christmas%20lights%20quote.%20My%20address%20is:" class="btn btn-secondary">Text (662) 733-0133</a>
+          <a href="sms:+16627330133?body=Hi,%20my%20name%20is%20_____.%20I%27d%20like%20a%20lawn%20care%20quote.%20My%20address%20is:" class="btn btn-primary">Text us for a quote</a>
+          <a href="/lawn-mowing/" class="btn btn-secondary">See mowing details</a>
         </div>
 
         <ul class="hero-proof" aria-label="Why homeowners trust Odyssey">
           <li><span class="stars" aria-hidden="true">★★★★★</span> 100+ Google reviews</li>
           <li>Insured crew</li>
-          <li>Quotes in a few hours</li>
+          <li>24-hour fix guarantee</li>
         </ul>
-
-        <p class="hero-lawn">Need lawn care? Mowing resumes in March. <a href="/lawn-mowing/">Get on the spring schedule</a></p>
       </div>
 
-      <div id="quote" tabindex="-1" class="compact-estimate" data-mobile-estimate=""><p class="estimate-promo"><strong>2026 installs are nearly full.</strong> Send a request and we'll let you know if a spot opens, or get first dibs on 2027.</p><h2 class="compact-estimate-title">Get your free estimate.</h2><p class="compact-estimate-sub" title="Quote replies: Monday–Friday, 8 a.m.–5 p.m.">Usually within 2 business hours.</p><p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><form id="quoteForm" action="https://formspree.io/f/mbdqkonp" method="POST" aria-describedby="form-status" data-odyssey-form="quote" data-form-name="homepage_quote" data-page-name="Homepage" data-scroll-target="quote">
+      <div id="quote" tabindex="-1" class="compact-estimate" data-mobile-estimate="">
+        <h2 class="compact-estimate-title">Get your free estimate.</h2><p class="compact-estimate-sub" title="Quote replies: Monday–Friday, 8 a.m.–5 p.m.">Usually within 2 business hours.</p><p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p><form id="quoteForm" action="https://formspree.io/f/mbdqkonp" method="POST" aria-describedby="form-status" data-odyssey-form="quote" data-form-name="homepage_quote" data-page-name="Homepage" data-scroll-target="quote">
 <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off"><input type="hidden" name="page" value="Homepage">
             <div class="compact-row"><div class="form-field">
                 <label for="q-first-name">First Name</label>
@@ -2033,7 +2007,7 @@ main > section:not(:first-of-type) {
                 <small id="q-phone-error" class="odyssey-field-error" hidden=""></small></div>
               <div class="form-field">
                 <label for="q-email">Email Address</label>
-                <input type="email" id="q-email" name="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="q-email-error">
+                <input type="email" id="q-email" name="email" required autocomplete="email" placeholder="you@site.com" aria-describedby="q-email-error">
               <small id="q-email-error" class="odyssey-field-error" hidden=""></small></div>
             </div><div class="form-field">
               <label for="q-address">Service Address</label>
@@ -2044,7 +2018,6 @@ main > section:not(:first-of-type) {
               <label for="q-service">What do you need?</label>
               <select id="q-service" name="service" required aria-describedby="q-service-error">
                 <option value="">Select a service</option>
-                <option value="Christmas Lights" selected>Christmas Lights</option>
                 <option value="Weekly Mowing">Weekly Mowing</option>
                 <option value="Biweekly Mowing">Biweekly Mowing</option>
                 <option value="Bush / Hedge Trimming">Bush / Hedge Trimming</option>
@@ -2054,6 +2027,7 @@ main > section:not(:first-of-type) {
                 <option value="Fertilization &amp; Weed Control (starts Jan 2027)">Fertilization &amp; Weed Control (starts Jan 2027)</option>
                 <option value="Fire Ant Treatment (starts Jan 2027)">Fire Ant Treatment (starts Jan 2027)</option>
                 <option value="Grub Treatment (starts Jan 2027)">Grub Treatment (starts Jan 2027)</option>
+                <option value="Christmas Lights">Christmas Lights</option>
                 <option value="Not Sure / Multiple Things">Not Sure / Multiple Things</option>
               </select>
             <small id="q-service-error" class="odyssey-field-error" hidden=""></small></div>
@@ -2071,25 +2045,6 @@ main > section:not(:first-of-type) {
           </div>
 
           </div></div>
-  </div>
-</section>
-
-<!-- ==================== CHRISTMAS LIGHTS (seasonal) ==================== -->
-<section class="lights-strip" aria-labelledby="lights-strip-title">
-  <div class="bulb-string top" aria-hidden="true"></div>
-  <div class="container">
-    <div class="lights-strip-head">
-      <div>
-        <div class="eyebrow">Recent installs</div>
-        <h2 id="lights-strip-title">Lit up by Odyssey.</h2>
-      </div>
-      <a href="/christmas-lights/" class="btn lights-strip-btn">Pricing and booking</a>
-    </div>
-    <div class="lights-strip-grid">
-      <figure><picture><source media="(max-width: 600px)" srcset="/christmas-lights/christmas-lights-1-480.webp" type="image/webp"><img src="/christmas-lights/christmas-lights-1.webp" srcset="/christmas-lights/christmas-lights-1-480.webp 480w, /christmas-lights/christmas-lights-1-800.webp 800w, /christmas-lights/christmas-lights-1.webp 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 400px" alt="Two-story brick home with warm white roofline lights, lit shrubs, and a lit front doorway" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></picture></figure>
-      <figure><picture><source media="(max-width: 600px)" srcset="/christmas-lights/christmas-lights-4-480.webp" type="image/webp"><img src="/christmas-lights/christmas-lights-4.webp" srcset="/christmas-lights/christmas-lights-4-480.webp 480w, /christmas-lights/christmas-lights-4-800.webp 800w, /christmas-lights/christmas-lights-4.webp 1284w" sizes="(max-width: 900px) 92vw, 640px" alt="Brick home with red, white, and blue roofline lights at night" loading="lazy" decoding="async" width="1284" height="610" onerror="this.closest('figure').remove()"></picture></figure>
-      <figure><picture><source media="(max-width: 600px)" srcset="/christmas-lights/christmas-lights-2-480.webp" type="image/webp"><img src="/christmas-lights/christmas-lights-2.webp" srcset="/christmas-lights/christmas-lights-2-480.webp 480w, /christmas-lights/christmas-lights-2-800.webp 800w, /christmas-lights/christmas-lights-2.webp 1200w" sizes="(max-width: 480px) 92vw, (max-width: 900px) 46vw, 400px" alt="Brick home with warm white C9 lights on every gable at night" loading="lazy" decoding="async" width="1200" height="900" onerror="this.closest('figure').remove()"></picture></figure>
-    </div>
   </div>
 </section>
 
@@ -2300,7 +2255,7 @@ main > section:not(:first-of-type) {
           </svg>
         </div>
         <h3>Christmas Lights</h3>
-        <p>Our commercial-grade lights, installed, maintained, taken down, and stored. Starting at $595. Now booking for this season.</p>
+        <p>Our commercial-grade lights, installed, maintained, taken down, and stored. Starting at $595.</p>
         <span class="service-card-link">Learn more →</span>
       </a>
 
@@ -2418,7 +2373,7 @@ main > section:not(:first-of-type) {
       <p>If you're <em>still</em> not happy after that — <strong>you don't pay.</strong></p>
       <p class="promise-footer">That's not marketing language. That's how we've come to serve 190+ homes over the past 5 years.</p>
     </div>
-  <p class="promise-note">For Christmas lights, outages are our top priority all season.</p></div>
+  </div>
 </section>
 
 <!-- ==================== FAQ ==================== -->
@@ -2580,8 +2535,7 @@ main > section:not(:first-of-type) {
 
 <!-- ==================== MOBILE STICKY CTA BAR ==================== -->
 <div class="mobile-cta-bar" role="navigation" aria-label="Quick contact">
-  <!-- SEASONAL: in January change "Christmas%20lights" back to "lawn%20care" -->
-  <a href="sms:+16627330133?body=Hi,%20my%20name%20is%20_____.%20I%27d%20like%20a%20Christmas%20lights%20quote.%20My%20address%20is:" class="btn btn-primary" aria-label="Text us for a Christmas lights quote">💬 Text Us</a>
+  <a href="sms:+16627330133?body=Hi,%20my%20name%20is%20_____.%20I%27d%20like%20a%20lawn%20care%20quote.%20My%20address%20is:" class="btn btn-primary" aria-label="Text us for a lawn care quote">💬 Text Us</a>
   <a href="tel:+16627330133" class="btn btn-secondary" aria-label="Call us">📞 Call</a>
 </div>
 
@@ -2829,7 +2783,10 @@ main > section:not(:first-of-type) {
         const name = [value('first_name'), value('last_name')].filter(Boolean).join(' ') || '_____';
         const what = value('service') === 'Christmas Lights' ? 'Christmas lights' : 'lawn care';
         const message = `Hi, my name is ${name}. I'd like a ${what} quote. My address is: ${value('address')}`;
-        document.querySelectorAll('a[href^="sms:"]').forEach(link => { link.href = `sms:+16627330133?body=${encodeURIComponent(message)}`; });
+        document.querySelectorAll('a[href^="sms:"]').forEach(link => {
+          link.href = `sms:+16627330133?body=${encodeURIComponent(message)}`;
+          if (link.hasAttribute('aria-label')) link.setAttribute('aria-label', `Text us for a ${what} quote`);
+        });
       }
       ['first_name', 'last_name', 'address'].forEach(name => form.elements.namedItem(name)?.addEventListener('input', updateTextUsLinks));
       form.elements.namedItem('service')?.addEventListener('change', updateTextUsLinks);
