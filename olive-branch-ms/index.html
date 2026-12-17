@@ -179,6 +179,7 @@
   gtag('js', new Date());
   gtag('config', 'G-1PZ1QWVX6S');
 </script>
+<script src="/clarity.js" async></script>
 
 <noscript><style>
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -1159,8 +1160,14 @@ form button:disabled { opacity: .7; cursor: wait; }
   .site-nav .header-phone-label { display: none; }
   .site-nav .header-phone strong { font-size: clamp(17px, 4vw, 24px); letter-spacing: -.05em; }
   .estimate-hero { padding: 16px 0 32px; }
-  .estimate-hero .estimate-hero-grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
-  .estimate-hero [data-mobile-estimate] { order: -1; }
+  .estimate-hero .estimate-hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .estimate-hero .estimate-hero-copy { display: contents; }
+  .estimate-hero .breadcrumbs { order: 1; }
+  .estimate-hero .page-hero-eyebrow, .estimate-hero .lp-hero-eyebrow { order: 2; align-self: flex-start; }
+  .estimate-hero h1 { order: 3; }
+  .estimate-hero .page-hero-sub, .estimate-hero .lp-hero-sub { order: 4; margin-bottom: 14px; }
+  .estimate-hero [data-mobile-estimate] { order: 5; }
+  .estimate-hero .page-hero-ctas, .estimate-hero .lp-trust-row { order: 6; margin-top: 16px; }
   .compact-estimate { justify-self: stretch; max-width: none; padding: 18px; }
   .estimate-hero h1 { font-size: clamp(30px, 7.8vw, 44px); }
 }
@@ -1309,10 +1316,10 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
         <span class="sep">/</span>
         <span class="current">Olive Branch, MS</span>
       </div>
-      <div class="page-hero-eyebrow">Serving Olive Branch</div>
+      <div class="page-hero-eyebrow">Serving Olive Branch &amp; Southaven</div>
       <h1>Lawn care in Olive Branch, <em>done right.</em></h1>
       <p class="page-hero-sub">
-        Olive Branch is one of our core service areas — we service yards across 38654 every week with the same team on the same day. <strong>Reliable, professional, and easy to work with.</strong>
+        Olive Branch and Southaven are the cities we serve — we service yards across 38654 every week with the same team on the same day. <strong>Reliable, professional, and easy to work with.</strong>
       </p>
       <div class="page-hero-ctas">
         <a href="sms:+16627330133?body=Hi,%20my%20name%20is%20_____.%20I%27d%20like%20a%20lawn%20care%20quote%20in%20Olive%20Branch.%20My%20address%20is:" class="btn btn-primary">
@@ -1855,16 +1862,33 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
   });
 
   const form = document.querySelector('form[data-odyssey-form]');
-  const attributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
+  const attributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  const firstTouchKeys = ['landing_page', 'referrer'];
   let attribution = {};
   try {
     const stored = JSON.parse(sessionStorage.getItem('odyssey_attribution') || '{}');
     if (stored && typeof stored === 'object' && !Array.isArray(stored)) attribution = stored;
   } catch (_) {}
   const params = new URLSearchParams(window.location.search);
-  if (attributionKeys.some(key => params.has(key))) {
+  const priorLanding = attribution.landing_page;
+  const priorReferrer = attribution.referrer;
+  const hasCampaignParams = attributionKeys.some(key => params.has(key));
+  if (hasCampaignParams) {
     attribution = {};
+    if (typeof priorLanding === 'string' && priorLanding) attribution.landing_page = priorLanding;
+    if (typeof priorReferrer === 'string') attribution.referrer = priorReferrer;
     attributionKeys.forEach(key => { if (params.get(key)) attribution[key] = params.get(key).slice(0, 300); });
+  }
+  let attributionDirty = false;
+  if (typeof attribution.landing_page !== 'string' || !attribution.landing_page) {
+    attribution.landing_page = (window.location.origin + window.location.pathname + window.location.search).slice(0, 1000);
+    attributionDirty = true;
+  }
+  if (typeof attribution.referrer !== 'string') {
+    attribution.referrer = (document.referrer || '').slice(0, 1000);
+    attributionDirty = true;
+  }
+  if (attributionDirty || hasCampaignParams) {
     try { sessionStorage.setItem('odyssey_attribution', JSON.stringify(attribution)); } catch (_) {}
   }
   function track(name, properties) {
@@ -1925,11 +1949,11 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
       showFieldState(event.target);
       setStatus('Please check the highlighted fields before sending your ' + label + '.', true);
     }, true);
-    attributionKeys.forEach(key => {
-      if (typeof attribution[key] !== 'string' || !attribution[key]) return;
+    [...attributionKeys, ...firstTouchKeys].forEach(key => {
+      if (typeof attribution[key] !== 'string' || (!attribution[key] && key !== 'referrer')) return;
       let input = form.querySelector('input[name="' + key + '"]');
       if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = key; form.appendChild(input); }
-      input.value = attribution[key].slice(0, 300);
+      input.value = attribution[key].slice(0, firstTouchKeys.indexOf(key) === -1 ? 300 : 1000);
     });
     form.addEventListener('submit', async event => {
       event.preventDefault();

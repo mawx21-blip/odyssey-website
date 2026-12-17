@@ -214,6 +214,7 @@
   gtag('js', new Date());
   gtag('config', 'G-1PZ1QWVX6S');
 </script>
+<script src="/clarity.js" async></script>
 
 <noscript><style>
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -1995,16 +1996,33 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
   });
 
   const form = document.querySelector('form[data-odyssey-form]');
-  const attributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
+  const attributionKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  const firstTouchKeys = ['landing_page', 'referrer'];
   let attribution = {};
   try {
     const stored = JSON.parse(sessionStorage.getItem('odyssey_attribution') || '{}');
     if (stored && typeof stored === 'object' && !Array.isArray(stored)) attribution = stored;
   } catch (_) {}
   const params = new URLSearchParams(window.location.search);
-  if (attributionKeys.some(key => params.has(key))) {
+  const priorLanding = attribution.landing_page;
+  const priorReferrer = attribution.referrer;
+  const hasCampaignParams = attributionKeys.some(key => params.has(key));
+  if (hasCampaignParams) {
     attribution = {};
+    if (typeof priorLanding === 'string' && priorLanding) attribution.landing_page = priorLanding;
+    if (typeof priorReferrer === 'string') attribution.referrer = priorReferrer;
     attributionKeys.forEach(key => { if (params.get(key)) attribution[key] = params.get(key).slice(0, 300); });
+  }
+  let attributionDirty = false;
+  if (typeof attribution.landing_page !== 'string' || !attribution.landing_page) {
+    attribution.landing_page = (window.location.origin + window.location.pathname + window.location.search).slice(0, 1000);
+    attributionDirty = true;
+  }
+  if (typeof attribution.referrer !== 'string') {
+    attribution.referrer = (document.referrer || '').slice(0, 1000);
+    attributionDirty = true;
+  }
+  if (attributionDirty || hasCampaignParams) {
     try { sessionStorage.setItem('odyssey_attribution', JSON.stringify(attribution)); } catch (_) {}
   }
   function track(name, properties) {
@@ -2077,11 +2095,11 @@ h1 em, h2 em, h3 em, h4 em, .problem p.emphasis em { font-style: normal; font-we
       showFieldState(event.target);
       setStatus('Please check the highlighted fields before sending your ' + label + '.', true);
     }, true);
-    attributionKeys.forEach(key => {
-      if (typeof attribution[key] !== 'string' || !attribution[key]) return;
+    [...attributionKeys, ...firstTouchKeys].forEach(key => {
+      if (typeof attribution[key] !== 'string' || (!attribution[key] && key !== 'referrer')) return;
       let input = form.querySelector('input[name="' + key + '"]');
       if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = key; form.appendChild(input); }
-      input.value = attribution[key].slice(0, 300);
+      input.value = attribution[key].slice(0, firstTouchKeys.indexOf(key) === -1 ? 300 : 1000);
     });
     form.addEventListener('submit', async event => {
       event.preventDefault();
