@@ -4,34 +4,36 @@ Odyssey Lawn Care LLC is a residential lawn care company in Southaven, Mississip
 
 Phone: (662) 733-0133
 
-## Services
-- Lawn mowing, starting at $50 per cut
-- Christmas lights, from $595, storage included
-- Bush and hedge trimming
-- Mulch installation
-- Flowerbed maintenance
-- Leaf and yard cleanup
-- Fertilization and weed control
-- Fire ant treatment
-- Grub treatment
+## Prices
+Lawn mowing starts at $49 per cut. One flat price per lawn size, counting only the grass:
+- Small (Up to 4,000 sq ft): $49 weekly, $75 every other week, weed control $65 per treatment
+- Medium (4,000 to 8,000 sq ft): $53.60 weekly, $80.40 every other week, weed control $66 per treatment
+- Large (8,000 to 12,000 sq ft): $68 weekly, $102 every other week, weed control $110 per treatment
+- Over 12,000 sq ft: custom quote
+Mowing and weed control together: 10% off both. Christmas lights start at $595. Other work is a free estimate.
 
 ## Service area
-Southaven and Olive Branch, MS only.
+- Southaven, MS and Olive Branch, MS: every service
+- Germantown, TN and Collierville, TN: lawn mowing only
 
-## Key URLs
-- [Odyssey Lawn Care](https://odysseylawncarellc.com/)
-- [Lawn Mowing](https://odysseylawncarellc.com/lawn-mowing/)
-- [Christmas Lights](https://odysseylawncarellc.com/christmas-lights/)
-- [Bush Trimming and Removal](https://odysseylawncarellc.com/bush-trimming-removal/)
+## Pages
+- [Lawn Care in Southaven & Olive Branch, MS](https://odysseylawncarellc.com/)
+- [Lawn Mowing From $49 a Cut](https://odysseylawncarellc.com/lawn-mowing/)
+- [Weed Control & Fertilizer](https://odysseylawncarellc.com/fertilization-weed-control/)
+- [Lawn Care in Southaven, MS](https://odysseylawncarellc.com/southaven-ms/)
+- [Lawn Care in Olive Branch, MS](https://odysseylawncarellc.com/olive-branch-ms/)
+- [Lawn Mowing in Germantown, TN](https://odysseylawncarellc.com/germantown-tn/)
+- [Lawn Mowing in Collierville, TN](https://odysseylawncarellc.com/collierville-tn/)
+- [Get Your Mowing Price in a Minute](https://odysseylawncarellc.com/get-price/)
+- [Lawn Care FAQ: Prices, Booking, Weed Control](https://odysseylawncarellc.com/faq/)
+- [Bush & Hedge Trimming](https://odysseylawncarellc.com/bush-trimming-removal/)
 - [Mulch Installation](https://odysseylawncarellc.com/mulch-installation/)
-- [Flowerbed Maintenance](https://odysseylawncarellc.com/flowerbed-maintenance/)
-- [Leaf Cleanup](https://odysseylawncarellc.com/leaf-cleanup/)
-- [Fertilization and Weed Control](https://odysseylawncarellc.com/fertilization-weed-control/)
+- [Flower Bed Weeding & Care](https://odysseylawncarellc.com/flowerbed-maintenance/)
+- [Leaf & Yard Cleanup](https://odysseylawncarellc.com/leaf-cleanup/)
 - [Fire Ant Treatment](https://odysseylawncarellc.com/fire-ant-treatment/)
 - [Grub Treatment](https://odysseylawncarellc.com/grub-treatment/)
-- [Southaven, MS](https://odysseylawncarellc.com/southaven-ms/)
-- [Olive Branch, MS](https://odysseylawncarellc.com/olive-branch-ms/)
-- [Contact Us](https://odysseylawncarellc.com/contact-us/)
-- [About Us](https://odysseylawncarellc.com/about-us/)
-- [Frequently Asked Questions](https://odysseylawncarellc.com/faq/)
+- [Christmas Light Installation](https://odysseylawncarellc.com/christmas-lights/)
+- [About Odyssey Lawn Care](https://odysseylawncarellc.com/about-us/)
+- [Contact Odyssey Lawn Care](https://odysseylawncarellc.com/contact-us/)
+- [Lawn Care Jobs in Southaven, MS](https://odysseylawncarellc.com/careers/)
 - [Privacy Policy](https://odysseylawncarellc.com/privacy/)
