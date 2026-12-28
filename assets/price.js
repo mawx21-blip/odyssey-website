@@ -2,8 +2,8 @@
 (function (root) {
   var SIZES = {
     small:  { name: 'Small',  range: 'Up to 4,000 sq ft',     weekly: 4900, biweekly: 7500,  fwc: 6500 },
-    medium: { name: 'Medium', range: '4,000 to 8,000 sq ft',  weekly: 5360, biweekly: 8040,  fwc: 6600 },
-    large:  { name: 'Large',  range: '8,000 to 12,000 sq ft', weekly: 6800, biweekly: 10200, fwc: 11000 }
+    medium: { name: 'Medium', range: '4,000 to 8,000 sq ft',  weekly: 6080, biweekly: 9120,  fwc: 8800 },
+    large:  { name: 'Large',  range: '8,000 to 12,000 sq ft', weekly: 7120, biweekly: 10680, fwc: 13200 }
   };
   function tenOff(cents) { return Math.floor((cents * 9 + 5) / 10); }
   function money(cents) { var d = (cents / 100).toFixed(2); return '$' + d.replace(/\.00$/, ''); }

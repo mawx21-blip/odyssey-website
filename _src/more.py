@@ -20,7 +20,7 @@ def add(b):
     def ask(u, title, sub, service='', note='Anything we should know? <em>(optional)</em>', cities=MSC, services=None, done='We look at your address and text or call you with a price, usually within 2 business hours.', btn='Get my free estimate'):
         svc = pick(u, 'service', 'What do you need?', services, 'Pick what you need') if services else f'<input type="hidden" name="service" value="{service}">'
         return f'''<div class="panel" data-at="ask"><form class="q" data-form="estimate" data-done="{done}" novalidate><h2 tabindex="-1">{title}</h2><p class="sub">{sub}</p>
-{who(u)}{field(u, 'phone', 'Cell phone', 'tel', 'tel', 'Add a 10-digit phone number', 'inputmode="tel"')}{field(u, 'email', 'Email <em>(optional)</em>', 'email', 'email')}
+{who(u)}{field(u, 'phone', 'Cell phone', 'tel', 'tel', 'Add a 10-digit phone number', 'inputmode="tel"')}{field(u, 'email', 'Email', 'email', 'email', 'Add your email')}
 {svc}{field(u, 'address', 'Street address', 'text', 'street-address', 'Add your house number and street')}{pick(u, 'city', 'City', cities, 'Pick your city')}
 <div class="f"><label for="{u}-note">{note}</label><textarea id="{u}-note" name="note" rows="3"></textarea></div>
 <label class="agree"><input type="checkbox" name="sms" value="yes"><span>Optional: I agree to get texts from Odyssey Lawn Care about my quote and service. Message and data rates may apply. Reply STOP to opt out.</span></label>

@@ -18,7 +18,7 @@ JS = JS.replace('__TERMS__', TERMS)
 LIVE = 'https://odysseylawncarellc.com'
 TEL, SMS, PHONE = 'tel:+16627330133', 'sms:+16627330133', '(662) 733-0133'
 
-# One flat price per lawn size, every 4,000 sq ft. Over 12,000 is a custom quote.
+# One flat price per lawn size, every 4,000 sq ft, priced at the top of the size. Over 12,000 is a custom quote.
 _S = json.loads(subprocess.check_output(['node', '-e', f"console.log(JSON.stringify(require({json.dumps(os.path.join(SRC,'price.js'))}).SIZES))"]))
 SMALL, MED, LARGE = 'small', 'medium', 'large'
 M = {k: (v['weekly'], v['biweekly'], v['fwc']) for k, v in _S.items()}

@@ -36,7 +36,7 @@
     1: (u, el) => `<h2 tabindex="-1">See your price in a minute</h2><p class="sub">No home visit and no sales call.</p>
       <div class="two">${field(u, 'first', 'First name', 'text', 'given-name')}${field(u, 'last', 'Last name', 'text', 'family-name')}</div>
       ${field(u, 'phone', 'Cell phone', 'tel', 'tel', 'inputmode="tel"')}
-      ${field(u, 'email', 'Email <em>(optional)</em>', 'email', 'email')}
+      ${field(u, 'email', 'Email', 'email', 'email')}
       ${field(u, 'address', 'Street address', 'text', 'street-address')}
       <div class="f"><label for="${u}city">City</label><select id="${u}city" data-k="city" ${S.errs.city ? 'aria-invalid="true"' : ''}><option value="">Pick your city</option>${Object.entries(CITIES).map(([k, v]) => `<option value="${k}" ${S.city === k ? 'selected' : ''}>${v}</option>`).join('')}</select>${S.errs.city ? `<span class="err">${S.errs.city}</span>` : ''}</div>
       <label class="agree"><input type="checkbox" id="${u}sms" data-k="sms" ${S.sms ? 'checked' : ''}><span>Optional: I agree to get texts from Odyssey Lawn Care about my quote and service. Message and data rates may apply. Reply STOP to opt out.</span></label>
@@ -59,7 +59,7 @@
       <button class="back" data-act="1">Back to your details</button>`;
     },
     3: u => `<h2 tabindex="-1">Save a card to book</h2><p class="sub">Nothing is charged today. Your card is charged after each visit, and you can cancel anytime.</p>${summary()}
-      ${field(u, 'email', 'Email for receipts', 'email', 'email')}
+      ${okMail(S.email.trim()) && !S.errs.email ? `<p class="fine">Receipts go to ${esc(S.email)}.</p>` : field(u, 'email', 'Email for receipts', 'email', 'email')}
       ${PREVIEW ? '<div class="card"><b>Stripe’s secure card page opens next</b><span>The preview skips it and takes no card.</span></div>' : '<p class="fine">Next you go to Stripe’s secure page to save the card. We never see the number.</p>'}
       <button class="btn go" data-act="done">${PREVIEW ? `Book my ${{ mow: 'mowing', weeds: 'weed control', both: 'mowing and weed control' }[svc()]}` : 'Save my card and book'}</button><p class="fine">By booking you agree to our <a href="${TERMS}">booking terms</a>.</p><button class="back" data-act="2">Back to your price</button>`,
     4: () => `<h2 tabindex="-1">${S.first ? `You are on the list, ${esc(S.first)}` : 'You are on the list'}</h2><p class="sub">${PREVIEW ? 'In this preview nothing was sent, saved or charged.' : 'Your card is saved. Nothing was charged today.'}</p>${summary()}
@@ -124,10 +124,10 @@
       if (!S.first.trim()) e.first = 'Add your first name';
       if (!S.last.trim()) e.last = 'Add your last name';
       if (S.phone.replace(/\D/g, '').replace(/^1/, '').length !== 10) e.phone = 'Add a 10-digit phone number';
-      if (S.email && !okMail(S.email)) e.email = 'That email looks off';
+      if (!okMail(S.email.trim())) e.email = S.email.trim() ? 'That email looks off' : 'Add your email';
       if (!/\d+\s+\S/.test(S.address)) e.address = 'Add your house number and street';
       if (!S.city) e.city = 'Pick your city';
-    } else if (!okMail(S.email)) e.email = 'Add an email for your receipts';
+    } else if (!okMail(S.email.trim())) e.email = 'Add an email for your receipts';
     S.errs = e; return !Object.keys(e).length;
   };
   widgets.forEach(el => {
