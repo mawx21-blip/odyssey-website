@@ -1,10 +1,11 @@
 {
   const P = window.OdysseyPrice, $ = P.money, API = '', PREVIEW = !API;   // API: the address of the bookings program, filled in by build.py. Empty means preview: the forms send nothing, anywhere
   const PHONE = '(662) 733-0133', ONE = document.querySelectorAll('.page').length > 1, TERMS = ONE ? '#terms' : '/terms/', PRICE = ONE ? '#get-price' : '/get-price/';
+  const TEXTS = 'By submitting your phone number, you agree to start receiving texts from Odyssey Lawn Care about your quote and service. Message and data rates may apply. Reply STOP to opt out.';
   const TERMS_VERSION = 'draft 2026-12-28', MAIL = 'https://formspree.io/f/mbdqkonp', KEEP = 'odyssey_quote';
-  const CITIES = { southaven: 'Southaven, MS', 'olive-branch': 'Olive Branch, MS', germantown: 'Germantown, TN', collierville: 'Collierville, TN', other: 'Somewhere else' };
-  const SIZES = P.SIZES, ART = { small: 40, medium: 66, large: 96 }, size = () => SIZES[S.pick];
-  const blank = () => ({ step: 1, first: '', last: '', phone: '', email: '', address: '', city: '', sms: false, pick: '', service: 'both', plan: 'weekly', website: '', lawn: null, looking: false, resize: false, errs: {} });
+  const CITIES = { southaven: 'Southaven, MS', 'olive-branch': 'Olive Branch, MS', germantown: 'Germantown, TN', collierville: 'Collierville, TN' };
+  const SIZES = P.SIZES, ART = { small: 40, medium: 66, large: 96, over: 100 }, size = () => SIZES[S.pick];
+  const blank = () => ({ step: 1, first: '', last: '', phone: '', email: '', address: '', city: '', picked: false, manual: false, pick: '', service: 'both', plan: 'weekly', website: '', lawn: null, looking: false, errs: {} });
   let S = blank();
   const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const tn = () => P.isTennessee(S.city, S.address);
@@ -27,35 +28,51 @@
   const wants = () => tn() ? '<p class="sub">In Tennessee we offer mowing only.</p>' : `<div class="wants" role="group" aria-label="What you want a price for">${Object.entries(WANT).map(([k, n]) => `<button type="button" data-want="${k}" aria-pressed="${on(k)}"><i aria-hidden="true"></i><b>${n}</b></button>`).join('')}
       <p>${S.service === 'both' ? 'Both picked, so 10% is off each one.' : `Pick ${S.service === 'mow' ? 'weed control' : 'mowing'} too and take 10% off both.`}</p></div>`;
   const about = () => S.lawn.sqft.toLocaleString('en-US');
-  const measured = () => `<div class="measured">${lot(ART[S.pick])}<p><b>About ${about()} sq ft of grass</b><span>${S.lawn.sample ? 'An example. The preview does not look up addresses.' : 'From public lot records: your lot, minus the buildings and a bit for the driveway.'}</span></p><button class="back" type="button" data-act="resize">Not right?</button></div>`;
-  const sizer = () => `<p class="sub">${S.lawn || S.looked !== 'none' ? '' : 'We could not measure this one from lot records, so pick a size. '}Count the grass only, not the house or driveway. A good guess is fine.</p>
-      <div class="sizes">${Object.entries(SIZES).map(([k, v]) => `<button type="button" data-pick="${k}" aria-pressed="${S.pick === k}">${lot(ART[k])}<b>${v.name}</b><span>${v.range}</span></button>`).join('')}</div>
-      <button class="bigger" type="button" data-act="hand"><b>Bigger than 12,000 sq ft?</b><span>Get a custom quote</span></button>`;
+  const measured = () => `<div class="measured">${lot(ART[S.pick])}<p><b>About ${about()} sq ft of grass</b><span>${S.lawn.sample ? 'An example. The preview does not look up addresses.' : 'From public lot records: your lot, minus the buildings and a bit for the driveway.'}</span></p></div>`;
+
+  // The address box. It fills itself in from public address records, and only an address in our cities goes through.
+  const AREA = 'Southaven, Olive Branch, Germantown and Collierville';
+  const address = u => S.picked ? `<div class="f"><span class="lab">Street address</span><div class="locked"><p><b>${esc(S.label)}</b><span>${esc(S.town)}</span></p><button class="back" type="button" data-act="unlock">Change</button></div></div>`
+    : S.manual ? `${field(u, 'address', 'Street address', 'text', 'street-address')}
+      <div class="f"><label for="${u}city">City</label><select id="${u}city" data-k="city" ${S.errs.city ? 'aria-invalid="true"' : ''}><option value="">Pick your city</option>${Object.entries(CITIES).map(([k, v]) => `<option value="${k}" ${S.city === k ? 'selected' : ''}>${v}</option>`).join('')}</select>${S.errs.city ? `<span class="err">${S.errs.city}</span>` : ''}</div>`
+    : field(u, 'address', 'Street address', 'text', 'off', `role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${u}list" placeholder="House number and street"`).replace(/<\/div>$/, `<div class="found" id="${u}list" role="listbox" aria-label="Addresses" hidden></div></div>`);
+  const squash = t => t.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const books = {};   // house number -> the addresses that have it
+  const houses = n => books[n] || (books[n] = fetch(API + '/houses/' + n, { signal: AbortSignal.timeout(8000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete books[n]; throw e; }));
+  // [address, street without its ending, city, ZIP], the best match first
+  const match = (rows, typed) => {
+    const t = squash(typed.split(',')[0]), bare = squash(typed.split(',')[0].replace(/^\s*(n|s|e|w|north|south|east|west)\.?\s+(?=\S)/i, ''));
+    const fits = (r, q) => {
+      if (!q) return true;
+      const all = squash(r[0].replace(/^\d+\s+/, '')), tail = all.slice(all.indexOf(r[1]) + r[1].length), left = q.slice(r[1].length);
+      return r[1].startsWith(q) || (q.startsWith(r[1]) && (!tail || !left || left[0] === tail[0]));
+    };
+    const hits = rows.filter(r => fits(r, t) || fits(r, bare));
+    return hits.sort((a, b) => !a[2] - !b[2] || a[1].length - b[1].length).slice(0, 6);
+  };
+  const sample = (n, rest) => [...Object.keys(CITIES), ''].map(c => [`${n} ${rest.split(',')[0].trim()}`, squash(rest.split(',')[0]), c, '']);
 
   const views = {
     1: (u, el) => `<h2 tabindex="-1">See your price in a minute</h2><p class="sub">No home visit and no sales call.</p>
       <div class="two">${field(u, 'first', 'First name', 'text', 'given-name')}${field(u, 'last', 'Last name', 'text', 'family-name')}</div>
       ${field(u, 'phone', 'Cell phone', 'tel', 'tel', 'inputmode="tel"')}
+      <p class="fine consent">${TEXTS}</p>
       ${field(u, 'email', 'Email', 'email', 'email')}
-      ${field(u, 'address', 'Street address', 'text', 'street-address')}
-      <div class="f"><label for="${u}city">City</label><select id="${u}city" data-k="city" ${S.errs.city ? 'aria-invalid="true"' : ''}><option value="">Pick your city</option>${Object.entries(CITIES).map(([k, v]) => `<option value="${k}" ${S.city === k ? 'selected' : ''}>${v}</option>`).join('')}</select>${S.errs.city ? `<span class="err">${S.errs.city}</span>` : ''}</div>
-      <label class="agree"><input type="checkbox" id="${u}sms" data-k="sms" ${S.sms ? 'checked' : ''}><span>Optional: I agree to get texts from Odyssey Lawn Care about my quote and service. Message and data rates may apply. Reply STOP to opt out.</span></label>
+      ${address(u)}
       <input class="hp" data-k="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn go" data-act="price">Show my price</button>`,
     2: () => {
       if (S.looking) return `<h2 tabindex="-1">Measuring your lawn</h2><p class="sub" role="status">Checking the lot records for ${esc(S.address)}.</p><div class="scan">${lot(66)}</div>`;
-      if (S.lawn && S.lawn.size === 'over' && !S.resize) return `<h2 tabindex="-1">${esc(S.first)}, yours gets a custom quote</h2><p>Lot records show about ${about()} sq ft of grass. Over 12,000 sq ft, we price each lawn one at a time.</p>
-      <button class="btn go" data-act="hand">Get my custom quote</button><button class="back" type="button" data-act="resize">Not right? Pick your size</button><button class="back" data-act="1">Back to your details</button>`;
-      const has = !!S.pick, v = svc(), mow = v !== 'weeds', fwc = v !== 'mow';
-      return `<h2 tabindex="-1">${has ? `${esc(S.first)}, here is your price` : `Thanks, ${esc(S.first)}. How big is your lawn?`}</h2>
-      ${S.lawn && !S.resize ? measured() + wants() : has ? wants() + sizer() : sizer()}
-      ${has && mow ? `<div class="plans" role="group" aria-label="How often we mow">
+      const v = svc(), mow = v !== 'weeds', fwc = v !== 'mow';
+      return `<h2 tabindex="-1">${esc(S.first)}, here is your price</h2>
+      ${measured()}${wants()}
+      ${mow ? `<div class="plans" role="group" aria-label="How often we mow">
         <button type="button" class="plan w" data-plan="weekly" aria-pressed="${S.plan === 'weekly'}"><span class="best">Best price per cut</span><span class="n">Weekly</span>${price(size().weekly)}<small>per cut. The healthiest schedule for your grass.</small></button>
         <button type="button" class="plan" data-plan="biweekly" aria-pressed="${S.plan === 'biweekly'}"><span class="n">Every other week</span>${price(size().biweekly)}<small>per cut. Two weeks of growth takes longer to mow.</small></button>
       </div>` : ''}
-      ${has && fwc ? `<div class="plans one"><div class="plan w"><span class="n">Weed control and fertilizer</span><span data-weed>${price(size().fwc)}</span><small>per treatment, eight a year for Bermuda and zoysia lawns. You pay after each one.</small></div></div>` : ''}
-      ${has ? `<button class="btn go" data-act="book">${{ mow: `Book ${often()} at ${$(mowing())}`, weeds: `Book weed control at ${$(weeds())}`, both: 'Book both and save 10%' }[v]}</button>
-      <p class="fine">One flat price for every ${size().name.toLowerCase()} lawn. If the size is off, we tell you before the first ${mow ? 'cut' : 'treatment'}.</p>` : ''}
+      ${fwc ? `<div class="plans one"><div class="plan w"><span class="n">Weed control and fertilizer</span><span data-weed>${price(size().fwc)}</span><small>per treatment, eight a year for Bermuda and zoysia lawns. You pay after each one.</small></div></div>` : ''}
+      <button class="btn go" data-act="book">${{ mow: `Book ${often()} at ${$(mowing())}`, weeds: `Book weed control at ${$(weeds())}`, both: 'Book both and save 10%' }[v]}</button>
+      <p class="fine">One flat price for every ${size().name.toLowerCase()} lawn. If the size is off, we tell you before the first ${mow ? 'cut' : 'treatment'}.</p>
       <button class="back" data-act="1">Back to your details</button>`;
     },
     3: u => `<h2 tabindex="-1">Save a card to book</h2><p class="sub">Nothing is charged today. Your card is charged after each visit, and you can cancel anytime.</p>${summary()}
@@ -65,15 +82,15 @@
     4: () => `<h2 tabindex="-1">${S.first ? `You are on the list, ${esc(S.first)}` : 'You are on the list'}</h2><p class="sub">${PREVIEW ? 'In this preview nothing was sent, saved or charged.' : 'Your card is saved. Nothing was charged today.'}</p>${summary()}
       <ol class="ticks g"><li><span>We check the address and the lawn size.</span></li><li><span>We text you ${{ mow: 'your mow day', weeds: 'the date of your first treatment', both: 'your mow day and the date of your first treatment' }[svc()]}.</span></li><li><span>${svc() === 'weeds' ? '' : 'Mowing runs mid-March through October. '}No visit is charged until it is done.</span></li></ol>
       <button class="back" data-act="reset">Start over</button>`,
-    5: () => `<h2 tabindex="-1">Your lawn gets a custom quote</h2><p>Lawns over 12,000 sq ft are priced one at a time. We will look at ${S.address ? esc(S.address) : 'your address'} and get back to you, usually within 2 business hours.</p>
-      <p class="fine">Want it sooner? Call or text <a href="tel:+16627330133">${PHONE}</a>. ${PREVIEW ? 'In this preview nothing was sent.' : ''}</p><button class="back" data-act="2">Back to your price</button>`,
-    7: () => `<h2 tabindex="-1">We need to finish this one with you</h2><p>Your card was not saved and nothing is booked yet. ${S.late ? 'We have your details and will get back to you, usually within 2 business hours.' : ''}</p><p>Call or text <a href="tel:+16627330133">${PHONE}</a> to finish now.</p><button class="back" data-act="2">Back to your price</button>`,
+    5: () => `<h2 tabindex="-1">${S.lawn ? `${esc(S.first)}, your lawn gets a custom quote` : `Thanks, ${esc(S.first)}. We will size this one up`}</h2>
+      <p>${S.lawn ? `Lot records show about ${about()} sq ft of grass. Over 12,000 sq ft, we price each lawn one at a time.` : 'This address is not in the lot records yet, so a real person will measure it.'} We will get back to you with a price, usually within 2 business hours.</p>
+      <p class="fine">Want it sooner? Call or text <a href="tel:+16627330133">${PHONE}</a>. ${PREVIEW ? 'In this preview nothing was sent.' : ''}</p><button class="back" data-act="reset">Look up another address</button>`,
+    7: () => `<h2 tabindex="-1">We need to finish this one with you</h2><p>Your card was not saved and nothing is booked yet. ${S.late ? 'We have your details and will get back to you, usually within 2 business hours.' : ''}</p><p>Call or text <a href="tel:+16627330133">${PHONE}</a> to finish now.</p><button class="back" data-act="2">Go back</button>`,
     8: () => `<h2 tabindex="-1">No card was saved</h2><p>Nothing is booked and nothing was charged. ${S.pick && S.first ? 'You can pick up where you left off.' : ''}</p>${S.pick && S.first ? '<button class="btn go" data-act="3">Try again</button>' : '<button class="btn go" data-act="reset">Get my price</button>'}<p class="fine">Rather talk to a real person? Call or text <a href="tel:+16627330133">${PHONE}</a>.</p>`,
     10: () => `<h2 tabindex="-1">We could not check your card yet</h2><p>If it saved, you are booked and we will text you. You do not need to do it again.</p><p>To check with us, call or text <a href="tel:+16627330133">${PHONE}</a>.</p>`,
-    9: () => `<h2 tabindex="-1">Checking your card</h2><p>One moment. Keep this page open.</p>`,
-    6: () => `<h2 tabindex="-1">We may not mow there yet</h2><p>Right now we mow in Southaven, Olive Branch, Germantown and Collierville. If you are close to one of them, call or text <a href="tel:+16627330133">${PHONE}</a> and we will tell you straight.</p><button class="back" data-act="1">Back to your details</button>`
+    9: () => `<h2 tabindex="-1">Checking your card</h2><p>One moment. Keep this page open.</p>`
   };
-  const summary = () => `<div class="sum">${mowing() ? `<div><span>${S.plan === 'weekly' ? 'Weekly' : 'Every other week'} mowing</span><b>${$(mowing())} per cut</b></div>` : ''}${weeds() ? `<div><span>Weed control, 8 a year</span><b>${$(weeds())} each</b></div>` : ''}<div><span>Lawn</span><b>${size().name}, ${size().range.toLowerCase()}</b></div>${S.address ? `<div><span>Where</span><b>${esc(S.address)}, ${CITIES[S.city]}</b></div>` : ''}</div>`;
+  const summary = () => `<div class="sum">${mowing() ? `<div><span>${S.plan === 'weekly' ? 'Weekly' : 'Every other week'} mowing</span><b>${$(mowing())} per cut</b></div>` : ''}${weeds() ? `<div><span>Weed control, 8 a year</span><b>${$(weeds())} each</b></div>` : ''}<div><span>Lawn</span><b>${size().name}, ${size().range.toLowerCase()}</b></div>${S.address ? `<div><span>Where</span><b>${esc(S.picked ? S.address : S.address + ', ' + CITIES[S.city])}</b></div>` : ''}</div>`;
 
   // Where the visitor first came from (from PR 15): the first landing page and referrer are kept for the whole visit,
   // and a newer ad click replaces only the campaign fields. It rides along with every form as hidden values.
@@ -108,12 +125,12 @@
     if (form === 'price') await mail(lead); else if (sent.status === 'rejected') throw sent.reason;
     return { token: '' };
   };
-  const quoteLead = extra => { const { step, errs, late, lawn, looking, looked, resize, where, ...d } = S; if (lawn) d.measured = lawn.sqft + ' sq ft'; return Object.assign(d, { service: svc() }, extra); };
+  const quoteLead = extra => { const { step, errs, late, lawn, looking, picked, manual, label, town, where, ...d } = S; d.sms = 'yes'; if (lawn) d.measured = lawn.sqft + ' sq ft'; return Object.assign(d, { service: svc() }, extra); };
   let lead = Promise.resolve({ token: '' });   // the price lead, sent while they look at the price
 
   const widgets = [...document.querySelectorAll('.quote')];
   const draw = () => widgets.forEach((el, i) => {
-    const pct = { 1: 20, 2: S.pick ? 65 : 45, 3: 85, 4: 100, 5: 100, 6: 20, 7: 85, 8: 85, 9: 90, 10: 90 }[S.step];
+    const pct = { 1: 20, 2: S.pick ? 65 : 45, 3: 85, 4: 100, 5: 100, 7: 85, 8: 85, 9: 90, 10: 90 }[S.step];
     el.innerHTML = `<div class="bar"><i style="width:${pct}%"></i></div><form class="q" novalidate>${views[S.step]('q' + i + '-', el)}</form>`;
   });
   const go = (step, el) => { S.step = step; draw(); const h = el.querySelector('h2'); h.focus({ preventScroll: true }); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); };
@@ -126,16 +143,46 @@
       if (S.phone.replace(/\D/g, '').replace(/^1/, '').length !== 10) e.phone = 'Add a 10-digit phone number';
       if (!okMail(S.email.trim())) e.email = S.email.trim() ? 'That email looks off' : 'Add your email';
       if (!/\d+\s+\S/.test(S.address)) e.address = 'Add your house number and street';
-      if (!S.city) e.city = 'Pick your city';
+      else if (!S.picked && !S.manual) e.address = 'Pick your address from the list';
+      if (S.manual && !S.city) e.city = 'Pick your city';
     } else if (!okMail(S.email.trim())) e.email = 'Add an email for your receipts';
     S.errs = e; return !Object.keys(e).length;
   };
   widgets.forEach(el => {
-    const home = el.dataset.city, first = el.dataset.service || 'both';
+    const first = el.dataset.service || 'both';
     el.addEventListener('submit', ev => { ev.preventDefault(); const b = el.querySelector('.btn.go'); if (b) act(b.dataset.act); });
     el.addEventListener('input', ev => {
       const t = ev.target;
-      if (t.dataset.k) { S[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value; return; }
+      if (!t.dataset.k) return;
+      S[t.dataset.k] = t.value;
+      if (t.getAttribute('role') === 'combobox') suggest(t);
+    });
+    // the list under the address box
+    let list = [], at = -1;
+    const box = () => el.querySelector('.found'), input = () => el.querySelector('[role=combobox]');
+    const show = html => { const b = box(), i = input(); if (!b) return; b.innerHTML = html; b.hidden = !html; i.setAttribute('aria-expanded', !!html); i.removeAttribute('aria-activedescendant'); at = -1; };
+    const suggest = async t => {
+      const typed = t.value, m = /^\s*(\d{1,6})\s+(\S.*)$/.exec(typed); list = [];
+      if (!m) { show(''); return; }
+      let rows;
+      try { rows = PREVIEW ? sample(m[1], m[2]) : await houses(+m[1]); } catch (_) { if (input() && input().value === typed) { S.manual = true; draw(); const c = el.querySelector('[data-k=address]'); c.focus(); c.setSelectionRange(typed.length, typed.length); } return; }
+      if (!input() || input().value !== typed) return;   // they kept typing
+      list = match(rows, m[2]);
+      show(list.length ? list.map((r, i) => `<button type="button" role="option" aria-selected="false" tabindex="-1" id="${t.id}-${i}" data-row="${i}"><b>${esc(r[0])}</b><span>${r[2] ? CITIES[r[2]] + (r[3] ? ' ' + esc(r[3]) : '') : 'Outside our area'}</span></button>`).join('')
+        : m[2].trim().length > 2 ? `<p role="status"><b>We can’t serve that address.</b> We work in ${AREA}. <button class="back" type="button" data-act="manual">It is in one of those cities</button></p>` : '');
+    };
+    const choose = r => {
+      if (!r[2]) { list = []; show(`<p role="status"><b>We can’t serve that area right now.</b> We work in ${AREA}.</p>`); return false; }
+      Object.assign(S, { picked: true, label: r[0], town: CITIES[r[2]] + (r[3] ? ' ' + r[3] : ''), address: `${r[0]}, ${CITIES[r[2]]}${r[3] ? ' ' + r[3] : ''}`, city: r[2] }); delete S.errs.address;
+      draw(); const c = el.querySelector('[data-act=unlock]'); if (c) c.focus({ preventScroll: true }); return true;
+    };
+    el.addEventListener('keydown', ev => {
+      if (ev.target.getAttribute('role') !== 'combobox' || !list.length) return;
+      if (ev.key === 'Escape') { list = []; show(''); return; }
+      if (ev.key === 'Enter') { ev.preventDefault(); if (at >= 0 || list.length === 1) choose(list[Math.max(at, 0)]); return; }
+      if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+      ev.preventDefault(); at = (at + (ev.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length;
+      box().querySelectorAll('[role=option]').forEach((o, i) => { o.setAttribute('aria-selected', i === at); if (i === at) { ev.target.setAttribute('aria-activedescendant', o.id); if (o.scrollIntoView) o.scrollIntoView({ block: 'nearest' }); } });
     });
     const wait = (on, text) => { const b = el.querySelector('.btn.go'); if (b) { b.disabled = on; if (on) b.textContent = text; } };
     const book = async () => {
@@ -153,19 +200,23 @@
       }
       go(7, el);
     };
-    // How big is the lawn? Mississippi addresses are in the lot records. No answer in six seconds means they pick a size.
+    // How big is the lawn? It comes from public lot records. No size on record, or too big for a flat price, means a person quotes it.
     const measure = () => {
-      const where = S.address + '|' + S.city; if (S.where === where) return;
-      Object.assign(S, { where, lawn: null, pick: '', resize: false, looking: false, looked: '' });
-      if (tn() || S.city === 'other') return;
-      const got = l => { if (S.where !== where) return; S.lawn = l || null; S.looked = l ? 'yes' : 'none'; S.looking = false; if (l && SIZES[l.size]) S.pick = l.size; };
-      if (PREVIEW) { got({ sqft: 6200, size: 'medium', sample: true }); return; }
-      S.looking = true;
-      Promise.race([post(API + '/lawn', { address: S.address, city: S.city }), new Promise((_, no) => setTimeout(no, 6000))]).then(r => got(r.lawn), () => got(null)).then(() => { if (S.step === 2) go(2, el); });
+      const where = S.address + '|' + S.city; if (S.where === where && S.pick) return;
+      Object.assign(S, { where, lawn: null, pick: '', looking: true });
+      const got = l => {
+        if (S.where !== where || !S.looking) return;
+        S.lawn = l || null; S.looking = false; if (l && SIZES[l.size]) S.pick = l.size;
+        if (S.step !== 2) return;
+        if (S.pick) go(2, el); else act('hand');
+      };
+      if (PREVIEW) { S.looking = true; got(S.manual ? null : { sqft: 6200, size: 'medium', sample: true }); return; }
+      Promise.race([post(API + '/lawn', { address: S.address, city: S.city }), new Promise((_, no) => setTimeout(no, 8000))]).then(r => got(r.lawn), () => got(null));
     };
     const act = a => {
-      if (a === 'price') { if (!check(1)) { draw(); el.querySelector('[aria-invalid]').focus(); return; } lead = submit('price', el, quoteLead()).catch(() => ({ token: '' })); measure(); go(S.city === 'other' ? 6 : 2, el); }
-      else if (a === 'resize') { S.resize = true; go(2, el); }
+      if (a === 'price') { if (!S.picked && list.length === 1 && !choose(list[0])) return; if (!check(1)) { draw(); el.querySelector('[aria-invalid]').focus(); return; } lead = submit('price', el, quoteLead()).catch(() => ({ token: '' })); S.step = 2; measure(); if (S.step === 2) go(2, el); }
+      else if (a === 'unlock') { Object.assign(S, { picked: false, address: '', city: '' }); draw(); input().focus(); }
+      else if (a === 'manual') { S.manual = true; draw(); el.querySelector('[data-k=city]').focus(); }
       else if (a === 'book') go(3, el);
       else if (a === 'done') { if (!check(3)) { draw(); el.querySelector('[aria-invalid]').focus(); return; } book(); }
       else if (a === 'hand') {
@@ -173,12 +224,12 @@
         el.querySelectorAll('button').forEach(b => { b.disabled = true; });
         submit('custom quote', el, quoteLead()).then(() => go(5, el), () => { S.late = false; go(7, el); });
       }
-      else if (a === 'reset') { S = blank(); S.city = home || ''; S.service = first; go(1, el); }
-      else go(+a, el);
+      else if (a === 'reset') { S = blank(); S.service = first; go(1, el); }
+      else go(a === '2' && !S.pick ? 1 : +a, el);
     };
     el.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return; ev.preventDefault();
-      if (b.dataset.pick) { S.pick = b.dataset.pick; draw(); el.querySelector(`[data-pick=${S.pick}]`).focus({ preventScroll: true }); el.querySelector('.plans').scrollIntoView({ block: 'nearest' }); }
+      if (b.dataset.row) choose(list[+b.dataset.row]);
       else if (b.dataset.want) { const k = b.dataset.want, other = k === 'mow' ? 'weeds' : 'mow'; S.service = !on(k) ? 'both' : on(other) ? other : k; draw(); el.querySelector(`[data-want=${k}]`).focus({ preventScroll: true }); }
       else if (b.dataset.plan) { S.plan = b.dataset.plan; draw(); el.querySelector(`[data-plan=${S.plan}]`).focus({ preventScroll: true }); }
       else if (b.dataset.act) act(b.dataset.act);
@@ -246,10 +297,10 @@
       pages.forEach(x => { x.hidden = x !== p; });
       p.querySelectorAll('.menu').forEach(m => m.classList.remove('open'));
       document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); document.documentElement.style.scrollBehavior = '';
-      const c = p.querySelector('.quote'); if (S.step === 1 && c) { if (c.dataset.city) S.city = c.dataset.city; S.service = want || c.dataset.service || 'both'; } want = ''; draw();
+      const c = p.querySelector('.quote'); if (S.step === 1 && c) { S.service = want || c.dataset.service || 'both'; } want = ''; draw();
     };
     addEventListener('hashchange', show); show();
-  } else { const c = widgets[0]; if (c) { S.city = c.dataset.city || ''; const q = new URLSearchParams(location.search).get('for'); S.service = WANT[q] || q === 'both' ? q : c.dataset.service || 'both'; } }
+  } else { const c = widgets[0]; if (c) { const q = new URLSearchParams(location.search).get('for'); S.service = WANT[q] || q === 'both' ? q : c.dataset.service || 'both'; } }
   const start = d => { if (d && d.S) S = Object.assign(blank(), d.S); draw(); };
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => ({ S }));

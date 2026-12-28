@@ -10,6 +10,7 @@ def add(b):
     TEL, SMS, PHONE = b.TEL, b.SMS, b.PHONE
 
     # ---------- forms (preview: nothing is sent) ----------
+    TEXTS = 'By submitting your phone number, you agree to start receiving texts from Odyssey Lawn Care about your quote and service. Message and data rates may apply. Reply STOP to opt out.'
     def field(u, name, label, type_='text', auto='', need='', extra=''):
         req = f' data-need="{need}"' if need else ''
         return f'<div class="f"><label for="{u}-{name}">{label}</label><input id="{u}-{name}" name="{name}" type="{type_}" autocomplete="{auto or "off"}"{req} {extra}></div>'
@@ -23,7 +24,7 @@ def add(b):
 {who(u)}{field(u, 'phone', 'Cell phone', 'tel', 'tel', 'Add a 10-digit phone number', 'inputmode="tel"')}{field(u, 'email', 'Email', 'email', 'email', 'Add your email')}
 {svc}{field(u, 'address', 'Street address', 'text', 'street-address', 'Add your house number and street')}{pick(u, 'city', 'City', cities, 'Pick your city')}
 <div class="f"><label for="{u}-note">{note}</label><textarea id="{u}-note" name="note" rows="3"></textarea></div>
-<label class="agree"><input type="checkbox" name="sms" value="yes"><span>Optional: I agree to get texts from Odyssey Lawn Care about my quote and service. Message and data rates may apply. Reply STOP to opt out.</span></label>
+<input type="hidden" name="sms" value="yes"><p class="fine">{TEXTS}</p>
 <button class="btn go" type="submit">{btn}</button><p class="fine">By sending this you agree to our <a href="/privacy/">privacy policy</a>.</p></form></div>'''
     ONLY = '<div class="chips"><a href="/southaven-ms/">Southaven, MS</a><a href="/olive-branch-ms/">Olive Branch, MS</a></div>'
     def close(h, p, label='Get my free estimate'):
@@ -181,7 +182,7 @@ def add(b):
     T = [
      ('What these terms cover', ['These terms cover mowing and weed control that you book on this website with Odyssey Lawn Care LLC. Any other work, like mulch, trimming or Christmas lights, follows the estimate you approve for it.', 'You agree to them when you press the button to book. You need to be 18 or older and allowed to order work at the address.']),
      ('Your price', ['Mowing is one flat price per cut, by lawn size and how often we come. It covers mowing, edging, trimming and blowing off. Weed control is one price per treatment, by lawn size.', 'We may change prices from time to time. If yours is going to change, we tell you at least 14 days ahead, and you can cancel before it does.']),
-     ('Your lawn size', ['Your lawn size comes from public lot records, or from the size you pick, counting only the grass. We check it before the first visit. If it is a different size, we tell you the right price and wait for your yes. You are not charged for anything if you decide not to go ahead.', 'Lawns over 12,000 sq ft get a custom quote.']),
+     ('Your lawn size', ['Your lawn size comes from public lot records, counting only the grass. We check it before the first visit. If it is a different size, we tell you the right price and wait for your yes. You are not charged for anything if you decide not to go ahead.', 'Lawns over 12,000 sq ft get a custom quote.']),
      ('The first cut', ['The flat price is for a lawn that has been kept up. If the grass is much taller than normal, we tell you what the first cut costs before we start. After that you pay your regular price.']),
      ('Your card', ['We need a card on file to book. Stripe, our payment processor, stores it. We do not see or keep the full number.', 'Nothing is charged when you book. When you book, you give us permission to charge that card after each finished visit or treatment, for the price we agreed on. You get a receipt by email. We do not charge for visits we did not do.', 'You can change your card or ask us to remove it anytime. Without a card on file, visits stop.']),
      ('If a payment does not go through', ['Payment is due when the work is done. If your card is declined, we contact you to fix it. If an invoice is still unpaid after 14 days, we pause service. If it is still unpaid after 42 days, we may send it to a collections agency.']),
@@ -192,7 +193,7 @@ def add(b):
      ('Weed control', ['We only offer weed control in Southaven and Olive Branch, Mississippi. You pay after each treatment and can pause or cancel anytime. Results depend on weather, watering and how the lawn is cared for, so we cannot promise a lawn with no weeds at all.']),
      ('The 10% bundle', ['When you have both mowing and weed control with us, you get 10% off both. If you stop one, the other goes back to its regular price from the next visit.']),
      ('If something gets damaged', ['Tell us right away and send a photo if you can. We look into it and work it out with you.']),
-     ('Texts', ['If you agree to texts, we send them about your quote and service. Message and data rates may apply. Reply STOP to stop. You do not have to agree to texts to book.']),
+     ('Texts', ['When you send us your phone number, you agree to get texts from us about your quote and service. Message and data rates may apply. Reply STOP to stop them at any time. You can still book after you stop them.']),
      ('Changes to these terms', ['If we change these terms, we post the new ones here and tell current customers before they take effect.', f'Questions? Call or text {PHONE}, or email michael@odysseylawncarellc.com.'])]
     page('terms', 'Terms for Online Booking | Odyssey Lawn Care', 'The terms for booking mowing and weed control online with Odyssey Lawn Care.',
      '<section class="band forest"><div class="wrap stack"><h1>Booking terms</h1><p class="soft" style="font-size:19px">How pricing, your card, skipping and cancelling work.</p></div></section><div class="draft"><div class="wrap"><b>Draft for Mike to approve.</b> Not in effect. The choices I made for you are listed in <a href="/notes/">Notes for Mike</a>.</div></div>'
