@@ -11,6 +11,10 @@ import html, json, os, re, shutil, subprocess, sys
 SRC = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(SRC)
 rd = lambda f: open(os.path.join(SRC, f), encoding='utf-8').read()
 CSS, JS, PRICE = rd('site.css'), rd('site.js'), rd('price.js')
+# The address of the bookings program. Unset means preview: the forms send nothing. TERMS changes whenever the booking terms do.
+API, TERMS = os.environ.get('ODYSSEY_API', '').rstrip('/'), 'draft 2026-12-27'
+assert not API or re.fullmatch(r'https://[a-z0-9.-]+', API), API
+JS = JS.replace('__TERMS__', TERMS)
 LIVE = 'https://odysseylawncarellc.com'
 TEL, SMS, PHONE = 'tel:+16627330133', 'sms:+16627330133', '(662) 733-0133'
 
@@ -50,10 +54,10 @@ def footer(tn):
 <div class="dock"><a class="btn go" href="/get-price/" data-price>Get my price</a><a class="btn line" href="{SMS}">Text us</a></div>'''
 
 CHIPS = '<div class="chips"><a href="/southaven-ms/">Southaven, MS</a><a href="/olive-branch-ms/">Olive Branch, MS</a><a href="/germantown-tn/">Germantown, TN</a><a href="/collierville-tn/">Collierville, TN</a></div>'
-def quote(city=''):
-    return f'<div class="quote" data-city="{city}"><noscript><div class="q"><h2>Get your price</h2><p>Call or text {PHONE} with your address.</p></div></noscript></div>'
-def hero(h1, lead, extra='', city='', photo='hero-image-1200.webp', panel='', size=(1200, 900)):
-    return f'''<section class="hero"><img src="/{photo}" alt="" width="{size[0]}" height="{size[1]}" fetchpriority="high"><div class="wrap"><div class="say"><h1>{h1}</h1><p>{lead}</p>{extra}</div>{panel or quote(city)}</div></section>'''
+def quote(city='', service=''):
+    return f'<div class="quote" data-city="{city}" data-service="{service}"><noscript><div class="q"><h2>Get your price</h2><p>Call or text {PHONE} with your address.</p></div></noscript></div>'
+def hero(h1, lead, extra='', city='', service='', photo='hero-image-1200.webp', panel='', size=(1200, 900)):
+    return f'''<section class="hero"><img src="/{photo}" alt="" width="{size[0]}" height="{size[1]}" fetchpriority="high"><div class="wrap"><div class="say"><h1>{h1}</h1><p>{lead}</p>{extra}</div>{panel or quote(city, service)}</div></section>'''
 FROM = '<div class="from">$49 <span>per cut and up, weekly</span></div>'
 def ticks(items, c=''): return f'<ul class="ticks {c}">' + ''.join(f'<li><span>{i}</span></li>' for i in items) + '</ul>'
 
@@ -87,17 +91,17 @@ def pricing(title, bundle=True, rows=SML, lead='One flat price per cut for each 
 def fwctable():
     out = ''.join(f'<tr><th scope="row">{n}<span>{ex}</span></th><td class="w">{usd(M[s][2])}</td><td>{usd(off(M[s][2]))}</td></tr>' for n, ex, s in SML) + '<tr><th scope="row">Bigger<span>over 12,000 sq ft</span></th><td colspan="2">Custom quote</td></tr>'
     return f'''<section class="band white" data-at="prices"><div class="wrap"><div class="head"><h2>What weed control costs.</h2><p>Per treatment, eight a year. You pay after each one.</p></div><div class="tbl"><table><thead><tr><th scope="col">Your lawn</th><th scope="col">Per treatment</th><th scope="col">With mowing</th></tr></thead><tbody>{out}</tbody></table></div>
-<div class="btns" style="margin-top:22px;align-items:center"><a class="btn dark" href="/get-price/" data-price>Get my price</a><p class="fine">Count the grass only, not the house or driveway.</p></div></div></section>'''
+<div class="btns" style="margin-top:22px;align-items:center"><a class="btn dark" href="/get-price/" data-price="weeds">Get my price</a><p class="fine">Count the grass only, not the house or driveway.</p></div></div></section>'''
 
 def faqs(items): return '<div class="faqs">' + ''.join(f'<details><summary>{q}</summary><div class="ans">{a}</div></details>' for q, a in items) + '</div>'
 def faqband(title, items): return f'<section class="band"><div class="wrap"><div class="head"><h2>{title}</h2></div>{faqs(items)}<p style="margin-top:22px"><a href="/faq/">See every question</a></p></div></section>'
-def end(h='Take the lawn off your list.', p='Mowing starts back up in mid-March. Get your price now and pick your spot before the routes fill.'):
-    return f'<section class="band end"><div class="wrap"><h2>{h}</h2><p>{p}</p><div class="btns" style="justify-content:center"><a class="btn dark" href="/get-price/" data-price>Get my price</a><a class="btn line" href="{TEL}">Call {PHONE}</a></div></div></section>'
+def end(h='Take the lawn off your list.', p='Mowing starts back up in mid-March. Get your price now and pick your spot before the routes fill.', service=''):
+    return f'<section class="band end"><div class="wrap"><h2>{h}</h2><p>{p}</p><div class="btns" style="justify-content:center"><a class="btn dark" href="/get-price/" data-price="{service}">Get my price</a><a class="btn line" href="{TEL}">Call {PHONE}</a></div></div></section>'
 
 BUNDLE = f'''<section class="band forest"><div class="wrap split"><div class="stack"><h2>Mowing plus weed control, for less.</h2>
 <p class="soft">Put mowing and weed control together and take 10% off both.</p>
 {ticks(['Weekly or every other week mowing, mid-March through October','Eight fertilizer and weed control treatments, timed to the season','No contract. Cancel either one, or both, anytime'])}
-<div class="btns"><a class="btn go" href="/get-price/" data-price="bundle">Price my bundle</a></div><p class="fine soft">For homes in Southaven and Olive Branch, Mississippi.</p></div>
+<div class="btns"><a class="btn go" href="/get-price/" data-price="both">Price my bundle</a></div><p class="fine soft">For homes in Southaven and Olive Branch, Mississippi.</p></div>
 <div class="deal"><h3>What a medium lawn pays</h3>
 <div class="r"><span>Weekly mowing</span><span><s>{usd(M[MED][0])}</s><b>{usd(off(M[MED][0]))}</b> per cut</span></div>
 <div class="r"><span>Weed control, eight a year</span><span><s>{usd(M[MED][2])}</s><b>{usd(off(M[MED][2]))}</b> each</span></div>
@@ -120,9 +124,9 @@ INCL = '''<section class="band"><div class="wrap split"><div class="stack"><h2>W
 Q = {
  'cost': ('How much does mowing cost?', f'<p>Weekly mowing starts at $49 per cut. It is one flat price for each size of lawn, counting only the grass:</p><ul><li><b>Small, up to 4,000 sq ft:</b> {usd(M[SMALL][0])} weekly or {usd(M[SMALL][1])} every other week</li><li><b>Medium, 4,000 to 8,000:</b> {usd(M[MED][0])} or {usd(M[MED][1])}</li><li><b>Large, 8,000 to 12,000:</b> {usd(M[LARGE][0])} or {usd(M[LARGE][1])}</li><li><b>Over 12,000:</b> a custom quote</li></ul>'),
  'bi': ('Why does every other week cost more per cut?', '<p>Two weeks of growth is slower to mow and leaves more clippings, so each cut costs about half again as much as a weekly one. Weekly is the better price per cut, and it is better for the grass.</p>'),
- 'size': ('How do I know my lawn size?', '<p>Guess. Pick small, medium or large, counting only the grass. If you picked the wrong size, we tell you before the first cut and you decide.</p>'),
+ 'size': ('How do I know my lawn size?', '<p>Guess. Pick small, medium or large, counting only the grass. If you picked the wrong size, we tell you before the first visit and you decide.</p>'),
  'big': ('What if my lawn is over 12,000 sq ft?', '<p>You get a custom quote. Send us the address and we get back to you, usually within 2 business hours.</p>'),
- 'card': ('Do I need a card on file?', '<p>Yes, to book mowing. Nothing is charged when you book. The card is charged after each visit, so there are no checks to write and no invoices to chase.</p>'),
+ 'card': ('Do I need a card on file?', '<p>Yes, to book. Nothing is charged when you book. The card is charged after each visit, so there are no checks to write and no invoices to chase.</p>'),
  'contract': ('Is there a contract or a minimum?', '<p>No. Cancel anytime, even after one cut. There is no fee and no minimum number of visits.</p>'),
  'skip': ('Can I skip a week?', '<p>Yes. Text us at least 24 hours before your mow day.</p>'),
  'season': ('When does mowing season run?', '<p>Mid-March through October. Your mowing starts back up each spring without signing up again.</p>'),
@@ -133,9 +137,9 @@ Q = {
  'damage': ('What if something gets broken?', '<p>We are insured. Tell us right away and we will repair or replace what we damaged.</p>'),
  'where': ('Where do you work?', '<p>We mow in Southaven and Olive Branch, Mississippi, and in Germantown and Collierville, Tennessee.</p>'),
  'fwhere': ('Where do you offer weed control?', '<p>Only in Southaven and Olive Branch, Mississippi.</p>'),
- 'fcost': ('What does weed control cost?', f'<p>Per treatment, a small lawn is {usd(M[SMALL][2])}, a medium one is {usd(M[MED][2])} and a large one is {usd(M[LARGE][2])}. Over 12,000 sq ft gets a custom quote. Put it with mowing and take 10% off both.</p>'),
+ 'fcost': ('What does weed control cost?', f'<p>Per treatment, a small lawn is {usd(M[SMALL][2])}, a medium one is {usd(M[MED][2])} and a large one is {usd(M[LARGE][2])}. Over 12,000 sq ft gets a custom quote. You can book it by itself, or put it with mowing and take 10% off both.</p>'),
  'fwhat': ('What is in the weed control program?', '<p>Eight visits across the year for Bermuda and zoysia lawns: weed preventer, fertilizer at the right times, and treatment for the weeds that show up.</p>'),
- 'fpay': ('Do I have to pay for the whole year?', '<p>No. You pay for each treatment after it is done, and you can pause or cancel anytime.</p>'),
+ 'fpay': ('Do I have to pay for the whole year?', '<p>No. You save a card to book, nothing is charged that day, and you pay for each treatment after it is done. Pause or cancel anytime.</p>'),
  'fadd': ('Can you treat fire ants and grubs?', '<p>Yes, as add-ons: fire ants, grubs and armyworms, and weeds in your flower beds. Ask when you book.</p>'),
  'fgood': ('What if the weeds come back?', '<p>If something is not right, we come back and fix it at no charge.</p>'),
  'bundle': ('How does the bundle work?', '<p>Put mowing and weed control together and take 10% off both. It is for homes in Southaven and Olive Branch. If you drop one, the other goes back to its regular price.</p>'),
@@ -175,11 +179,11 @@ page('lawn-mowing', 'Lawn Mowing From $49 a Cut | Southaven, Olive Branch, Germa
  + BUNDLE + PROMISE + reviews(['jeff','cornelia','tandrea'], 'What customers say.') + faqband('About mowing.', qs('cost','bi','size','season','rain','home','fast','oneoff')) + end(), faq=['cost','bi','size','season','rain','home','fast'])
 
 page('fertilization-weed-control', 'Weed Control & Fertilizer | Southaven & Olive Branch, MS | From $65', 'Eight-step fertilizer and weed control for Bermuda and zoysia lawns in Southaven and Olive Branch, MS. From $65 per application, no contract.',
- hero('Fewer weeds. Thicker grass. No contract.', 'Eight treatments a year for Bermuda and zoysia lawns in Southaven and Olive Branch, Mississippi.', '<div class="from">$65 <span>per application and up</span></div>' + ticks(['Pay per treatment, after it is done','Pause or cancel anytime','10% off when we mow for you too']) + '<div class="chips"><a href="/southaven-ms/">Southaven, MS</a><a href="/olive-branch-ms/">Olive Branch, MS</a></div>')
+ hero('Fewer weeds. Thicker grass. No contract.', 'Eight treatments a year for Bermuda and zoysia lawns in Southaven and Olive Branch, Mississippi.', '<div class="from">$65 <span>per application and up</span></div>' + ticks(['See your price and book it right here','Pay per treatment, after it is done','Pause or cancel anytime','10% off when we mow for you too']) + '<div class="chips"><a href="/southaven-ms/">Southaven, MS</a><a href="/olive-branch-ms/">Olive Branch, MS</a></div>', service='weeds')
  + '''<section class="band"><div class="wrap"><div class="head"><h2>One plan, eight visits.</h2><p>Each one is timed to what your grass and the weeds are doing.</p></div><div class="three"><div><h3>Stop weeds early</h3><p>Weed preventer goes down before the seeds sprout, so there is less to fight later.</p></div><div><h3>Feed the grass</h3><p>Fertilizer goes down when Bermuda and zoysia can use it, so the lawn fills in and crowds weeds out.</p></div><div><h3>Treat what shows up</h3><p>Some weeds always get through. We treat the ones we find while we are there.</p></div></div></div></section>
 <section class="band white"><div class="wrap split"><div class="stack"><h2>Add what your yard needs.</h2><p>These are priced on their own, on top of the eight visits.</p></div>''' + ticks(['<b>Fire ants</b> across the whole yard, with extra attention to active mounds','<b>Grubs and armyworms</b>, before they thin the lawn out','<b>Flower bed weeds</b>, so you are not on your knees in July'],'g') + '''</div></section>'''
  + fwctable() + BUNDLE + '''<section class="band"><div class="wrap"><div class="prom" style="grid-template-columns:minmax(0,1fr)"><div class="a"><h3>If something isn’t right, we come back and fix it at no charge.</h3><p>That goes for every treatment.</p></div></div></div></section>'''
- + faqband('About weed control.', qs('fcost','fwhat','fwhere','fpay','fadd','fgood','bundle')) + end('Get ahead of the weeds.', 'Treatments start in January. Price your mowing and add weed control in the same minute.'), faq=['fcost','fwhat','fwhere','fpay','fadd','fgood'])
+ + faqband('About weed control.', qs('fcost','fwhat','fwhere','fpay','fadd','fgood','bundle')) + end('Get ahead of the weeds.', 'Treatments start in January. Get your price now, and add mowing if you want 10% off both.', 'weeds'), faq=['fcost','fwhat','fwhere','fpay','fadd','fgood'])
 
 page('southaven-ms', 'Lawn Care in Southaven, MS | Mowing From $49 a Cut | Odyssey', 'Southaven’s own lawn company. Weekly mowing from $49 per cut, weed control from $65. See your price in a minute.',
  hero('Southaven is home, and it shows in our schedule.', 'We finished more than 1,500 mowing visits in Southaven in 2026, more than in any other city.', FROM + ticks(['Based in Southaven','Weekly or every other week','Weed control from $65 per application']), 'southaven')
@@ -203,8 +207,8 @@ tn_page('germantown-tn', 'Germantown', 'Germantown wants grass under 6 inches. W
 tn_page('collierville-tn', 'Collierville', 'Collierville mowing, without the runaround.', 'A set mow day, a price you can see now, and a text when anything changes.', 'We already mow in Collierville',
  '''<section class="band"><div class="wrap split"><div class="stack"><h2>Close to where our trucks start.</h2><p>Our shop is in Olive Branch, about ten miles from Collierville. We mowed here through the 2026 season, and we are adding more lawns for 2027.</p></div><div class="stack"><h3>Got a letter from the town?</h3><p>Collierville’s code office handles overgrown grass and typically gives owners 7 to 10 days to fix it. Send us the address and tell us the date on the letter.</p><h3>Larger lots are welcome</h3><p>Anything over 12,000 sq ft of grass gets a custom quote, usually within 2 business hours.</p></div></div></section>''', ['brendan','erica','jeff'], 'collierville')
 
-page('get-price', 'Get Your Mowing Price in a Minute | Odyssey Lawn Care', 'Enter your address and lawn size and see weekly and every other week mowing prices on the screen.',
- hero('Your price, on the screen, in about a minute.', 'Tell us who you are and how big the lawn is. That is all it takes.', ticks(['Weekly and every other week, side by side','No home visit','Book right here, or just look']) + f'<div class="btns"><a class="btn line" href="{TEL}">Call {PHONE}</a><a class="btn line" href="{SMS}">Text us</a></div>')
+page('get-price', 'Get Your Lawn Care Price in a Minute | Odyssey Lawn Care', 'Enter your address and lawn size and see your mowing and weed control prices on the screen.',
+ hero('Your price, on the screen, in about a minute.', 'Tell us who you are and how big the lawn is. That is all it takes.', ticks(['Mowing, weekly or every other week','Weed control in Southaven and Olive Branch, by itself or with mowing','No home visit','Book right here, or just look']) + f'<div class="btns"><a class="btn line" href="{TEL}">Call {PHONE}</a><a class="btn line" href="{SMS}">Text us</a></div>')
  + pricing('Or read it off the chart.') + PROMISE + faqband('Before you book.', qs('size','bi','card','contract','fast')), faq=['size','bi','card','contract','fast'])
 
 Q.update({
@@ -258,7 +262,7 @@ def document(slug, p):
 def site():
     os.makedirs(os.path.join(ROOT, 'assets'), exist_ok=True)
     open(os.path.join(ROOT, 'assets/site.css'), 'w').write(CSS.replace('FONTURL', '/fonts/inter-latin.woff2'))
-    open(os.path.join(ROOT, 'assets/site.js'), 'w').write(JS); open(os.path.join(ROOT, 'assets/price.js'), 'w').write(PRICE)
+    open(os.path.join(ROOT, 'assets/site.js'), 'w').write(JS.replace('__API__', API)); open(os.path.join(ROOT, 'assets/price.js'), 'w').write(PRICE)
     for slug, p in P.items():
         if slug == 'notes': continue
         if slug == '404': open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(document(slug, p)); continue
@@ -300,7 +304,7 @@ def one(out):
     for f in ('hero-image-1200.webp', 'michael-image-800.webp', 'header-logo-528.webp'): shutil.copy(os.path.join(ROOT, f), out)
     shutil.copy(os.path.join(ROOT, 'fonts/inter-latin.woff2'), out)
     open(os.path.join(out, 'site.css'), 'w').write(CSS.replace('FONTURL', 'inter-latin.woff2'))
-    open(os.path.join(out, 'site.js'), 'w').write(JS); open(os.path.join(out, 'price.js'), 'w').write(PRICE)
+    open(os.path.join(out, 'site.js'), 'w').write(JS.replace('__API__', '')); open(os.path.join(out, 'price.js'), 'w').write(PRICE)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odyssey website preview</title>
 <meta name="claude:search" content="Clickable private preview of a redesigned lawn care company website. Browse every page: mowing, weed control, trimming, mulch, flower beds, cleanups, fire ants, grubs, Christmas lights, cities, about, contact, careers, privacy and draft booking terms. Try the instant mowing quote that shows weekly beside every other week prices. Forest green, cream and truck orange. Nothing typed is sent. Also: site mockup, website redesign.">

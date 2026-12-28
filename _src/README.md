@@ -1,14 +1,19 @@
 # Site source
 
-`build.py` holds the mowing, weed control, city and price pages, and the shared pieces. `more.py` holds every other page: trimming, mulch, beds, leaves, fire ants, grubs, lights, about, contact, careers, privacy and the draft terms. **This repository is public.** Business notes, margins and anything from Homeworks stay out of it. `price.js` holds the prices. One flat price per lawn size, no slider; over 12,000 sq ft is a custom quote.
+`build.py` holds the mowing, weed control, city and price pages, and the shared pieces. `more.py` holds every other page: trimming, mulch, beds, leaves, fire ants, grubs, lights, about, contact, careers, privacy and the draft terms. **This repository is public.** Business notes, margins and customer details stay out of it. `price.js` holds the prices. One flat price per lawn size, no slider; over 12,000 sq ft is a custom quote.
 
-- `python3 _src/build.py` rebuilds the pages in the site folders. They are in preview mode: `noindex`, and the quote form sends nothing.
-- `python3 _src/build.py --one DIR` builds the whole preview as one clickable page.
+- `python3 _src/build.py` rebuilds the pages in the site folders. With nothing else set they are in preview mode: `noindex`, and the forms send nothing.
+- `ODYSSEY_API=https://address-of-the-bookings-program python3 _src/build.py` builds the same pages with the forms connected.
+- `python3 _src/build.py --one DIR` builds the whole preview as one clickable page. It never sends anything, whatever is set.
+
+How the forms send: every form ends in `submit()` in `site.js`. The lead goes to the bookings program. Anything a person has to answer also goes out by email through Formspree, like the old site, and so does any lead the program could not take. Booking opens Stripe's own card page, then comes back to `/get-price/?booked=...`; `site.js` takes that out of the address before anything else reads it, so keep the analytics tag after it.
+
+If a price changes, change it here and in the bookings program together. If they differ, it refuses the booking and the visitor is asked to call.
 
 **Do not deploy yet.** Before it goes live:
 
-1. Connect `submit()` in `site.js`. Every form ends there with one `lead` object: which form, which page, what they typed, and where they first came from (campaign, click ids, landing page, referrer, ported from PR 15). Today it only keeps the last one in `window.OdysseyLastLead`.
-2. Approve the terms, then take out the yellow draft bar. Approve the two lines marked New on the privacy page, set its date, and take out the marks.
+1. Turn the bookings program on, do one test booking, and build with `ODYSSEY_API` set.
+2. Approve the terms, take out the yellow draft bar, and set `TERMS` in `build.py` to the approved date. Approve the two lines marked New on the privacy page, set its date, and take out the marks.
 3. Remove the `noindex` line and the yellow preview bar, and put the Google Analytics tag back (G-1PZ1QWVX6S).
 4. `olive-branch-quote/` is untouched and still says $50 a cut. Redirect it to `/olive-branch-ms/`.
 

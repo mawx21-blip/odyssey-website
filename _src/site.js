@@ -1,14 +1,18 @@
 {
-  const P = window.OdysseyPrice, $ = P.money, PREVIEW = true;   // PREVIEW: the form sends nothing, anywhere
+  const P = window.OdysseyPrice, $ = P.money, API = '__API__', PREVIEW = !API;   // API: the address of the bookings program, filled in by build.py. Empty means preview: the forms send nothing, anywhere
   const PHONE = '(662) 733-0133', ONE = document.querySelectorAll('.page').length > 1, TERMS = ONE ? '#terms' : '/terms/', PRICE = ONE ? '#get-price' : '/get-price/';
+  const TERMS_VERSION = '__TERMS__', MAIL = 'https://formspree.io/f/mbdqkonp', KEEP = 'odyssey_quote';
   const CITIES = { southaven: 'Southaven, MS', 'olive-branch': 'Olive Branch, MS', germantown: 'Germantown, TN', collierville: 'Collierville, TN', other: 'Somewhere else' };
   const SIZES = P.SIZES, ART = { small: 40, medium: 66, large: 96 }, size = () => SIZES[S.pick];
-  const blank = () => ({ step: 1, first: '', last: '', phone: '', email: '', address: '', city: '', sms: false, pick: '', bundle: false, plan: 'weekly', errs: {} });
+  const blank = () => ({ step: 1, first: '', last: '', phone: '', email: '', address: '', city: '', sms: false, pick: '', service: 'mow', plan: 'weekly', website: '', errs: {} });
   let S = blank();
   const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const tn = () => P.isTennessee(S.city, S.address);
-  const bundled = () => S.bundle && !tn();
-  const cut = c => bundled() ? P.tenOff(c) : c;
+  const svc = () => tn() ? 'mow' : S.service;   // Tennessee gets mowing only
+  const cut = c => svc() === 'both' ? P.tenOff(c) : c;
+  const mowing = () => svc() === 'weeds' ? 0 : cut(size()[S.plan]), weeds = () => svc() === 'mow' ? 0 : cut(size().fwc);
+  const price = c => `${cut(c) !== c ? `<s>${$(c)}</s>` : ''}<span class="p">${$(cut(c))}</span>`;
+  const often = () => S.plan === 'weekly' ? 'weekly' : 'every other week';
 
   // a lawn seen from above: house, drive and mowing stripes, bigger yard for bigger picks
   const lot = w => {
@@ -18,11 +22,12 @@
   };
   const field = (u, k, label, type, auto, extra = '') => `<div class="f"><label for="${u}${k}">${label}</label><input id="${u}${k}" data-k="${k}" type="${type}" autocomplete="${auto}" value="${esc(S[k])}" ${extra} ${S.errs[k] ? `aria-invalid="true" aria-describedby="${u}${k}e"` : ''}>${S.errs[k] ? `<span class="err" id="${u}${k}e">${S.errs[k]}</span>` : ''}</div>`;
 
-  // the size buttons, shared by the mowing quote and the weed control quote
+  // what they want a price for, and how big the lawn is
+  const WANT = { mow: ['Mowing', ''], weeds: ['Weed control', ''], both: ['Both', 'Save 10%'] };
+  const wants = () => tn() ? (S.service === 'mow' ? '' : '<p class="sub">In Tennessee we offer mowing only.</p>') : `<div class="wants" role="group" aria-label="What you want a price for">${Object.entries(WANT).map(([k, [n, more]]) => `<button type="button" data-want="${k}" aria-pressed="${S.service === k}"><b>${n}</b>${more && `<span>${more}</span>`}</button>`).join('')}</div>`;
   const sizer = () => `<p class="sub">Count the grass only, not the house or driveway. A good guess is fine.</p>
       <div class="sizes">${Object.entries(SIZES).map(([k, v]) => `<button type="button" data-pick="${k}" aria-pressed="${S.pick === k}">${lot(ART[k])}<b>${v.name}</b><span>${v.range}</span></button>`).join('')}</div>
       <button class="bigger" type="button" data-act="hand"><b>Bigger than 12,000 sq ft?</b><span>Get a custom quote</span></button>`;
-  const weed = () => { const f = size().fwc; return S.bundle ? `<s>${$(f)}</s> <b>${$(P.tenOff(f))}</b>` : `<b>${$(f)}</b>`; };
 
   const views = {
     1: (u, el) => `<h2 tabindex="-1">See your price in a minute</h2><p class="sub">No home visit and no sales call.</p>
@@ -32,45 +37,43 @@
       ${field(u, 'address', 'Street address', 'text', 'street-address')}
       <div class="f"><label for="${u}city">City</label><select id="${u}city" data-k="city" ${S.errs.city ? 'aria-invalid="true"' : ''}><option value="">Pick your city</option>${Object.entries(CITIES).map(([k, v]) => `<option value="${k}" ${S.city === k ? 'selected' : ''}>${v}</option>`).join('')}</select>${S.errs.city ? `<span class="err">${S.errs.city}</span>` : ''}</div>
       <label class="agree"><input type="checkbox" id="${u}sms" data-k="sms" ${S.sms ? 'checked' : ''}><span>Optional: I agree to get texts from Odyssey Lawn Care about my quote and service. Message and data rates may apply. Reply STOP to opt out.</span></label>
+      <input class="hp" data-k="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn go" data-act="price">Show my price</button>`,
     2: () => {
-      const has = !!S.pick, w = has && size().weekly, b = has && size().biweekly;
-      const price = c => `${cut(c) !== c ? `<s>${$(c)}</s>` : ''}<span class="p">${$(cut(c))}</span>`;
+      const has = !!S.pick, v = svc(), mow = v !== 'weeds', fwc = v !== 'mow';
       return `<h2 tabindex="-1">${has ? `${esc(S.first)}, here is your price` : `Thanks, ${esc(S.first)}. How big is your lawn?`}</h2>
-      ${sizer()}
-      ${has ? `<div class="plans" role="group" aria-label="How often we mow">
-        <button type="button" class="plan w" data-plan="weekly" aria-pressed="${S.plan === 'weekly'}"><span class="best">Best price per cut</span><span class="n">Weekly</span>${price(w)}<small>per cut. The healthiest schedule for your grass.</small></button>
-        <button type="button" class="plan" data-plan="biweekly" aria-pressed="${S.plan === 'biweekly'}"><span class="n">Every other week</span>${price(b)}<small>per cut. Two weeks of growth takes longer to mow.</small></button>
-      </div>
-      ${tn() ? '' : `<label class="add"><input type="checkbox" data-bundle ${S.bundle ? 'checked' : ''}><span><b>Add weed control and save 10%</b><br><span data-weed>${weed()}</span> per treatment for this size, eight a year. You pay after each one.</span></label>`}
-      <button class="btn go" data-act="book">Book ${S.plan === 'weekly' ? 'weekly' : 'every other week'} at ${$(cut(S.plan === 'weekly' ? w : b))}</button>
-      <p class="fine">One flat price for every ${size().name.toLowerCase()} lawn. If you picked the wrong size, we tell you before the first cut.</p>` : ''}
-      ${tn() ? '' : '<button class="back" data-act="weeds">I only want weed control</button>'}
+      ${wants()}${sizer()}
+      ${has && mow ? `<div class="plans" role="group" aria-label="How often we mow">
+        <button type="button" class="plan w" data-plan="weekly" aria-pressed="${S.plan === 'weekly'}"><span class="best">Best price per cut</span><span class="n">Weekly</span>${price(size().weekly)}<small>per cut. The healthiest schedule for your grass.</small></button>
+        <button type="button" class="plan" data-plan="biweekly" aria-pressed="${S.plan === 'biweekly'}"><span class="n">Every other week</span>${price(size().biweekly)}<small>per cut. Two weeks of growth takes longer to mow.</small></button>
+      </div>` : ''}
+      ${has && fwc ? `<div class="plans one"><div class="plan w"><span class="n">Weed control and fertilizer</span><span data-weed>${price(size().fwc)}</span><small>per treatment, eight a year for Bermuda and zoysia lawns. You pay after each one.</small></div></div>` : ''}
+      ${has ? `<button class="btn go" data-act="book">${{ mow: `Book ${often()} at ${$(mowing())}`, weeds: `Book weed control at ${$(weeds())}`, both: 'Book both and save 10%' }[v]}</button>
+      <p class="fine">One flat price for every ${size().name.toLowerCase()} lawn. If you picked the wrong size, we tell you before the first ${mow ? 'cut' : 'treatment'}.</p>` : ''}
       <button class="back" data-act="1">Back to your details</button>`;
     },
     3: u => `<h2 tabindex="-1">Save a card to book</h2><p class="sub">Nothing is charged today. Your card is charged after each visit, and you can cancel anytime.</p>${summary()}
       ${field(u, 'email', 'Email for receipts', 'email', 'email')}
-      <div class="card"><b>Secure card form goes here</b><span>Stripe would run this step. The preview takes no card.</span></div>
-      <button class="btn go" data-act="done">Book my mowing</button><p class="fine">By booking you agree to our <a href="${TERMS}">booking terms</a>.</p><button class="back" data-act="2">Back to your price</button>`,
-    4: () => `<h2 tabindex="-1">You are on the list, ${esc(S.first)}</h2><p class="sub">In this preview nothing was sent, saved or charged.</p>${summary()}
-      <ol class="ticks g"><li><span>We check the address and the size you picked.</span></li><li><span>We text you your mow day.</span></li><li><span>Mowing runs mid-March through October. No visit is charged until it is done.</span></li></ol>
+      ${PREVIEW ? '<div class="card"><b>Stripe’s secure card page opens next</b><span>The preview skips it and takes no card.</span></div>' : '<p class="fine">Next you go to Stripe’s secure page to save the card. We never see the number.</p>'}
+      <button class="btn go" data-act="done">${PREVIEW ? `Book my ${{ mow: 'mowing', weeds: 'weed control', both: 'mowing and weed control' }[svc()]}` : 'Save my card and book'}</button><p class="fine">By booking you agree to our <a href="${TERMS}">booking terms</a>.</p><button class="back" data-act="2">Back to your price</button>`,
+    4: () => `<h2 tabindex="-1">${S.first ? `You are on the list, ${esc(S.first)}` : 'You are on the list'}</h2><p class="sub">${PREVIEW ? 'In this preview nothing was sent, saved or charged.' : 'Your card is saved. Nothing was charged today.'}</p>${summary()}
+      <ol class="ticks g"><li><span>We check the address and the size you picked.</span></li><li><span>We text you ${{ mow: 'your mow day', weeds: 'the date of your first treatment', both: 'your mow day and the date of your first treatment' }[svc()]}.</span></li><li><span>${svc() === 'weeds' ? '' : 'Mowing runs mid-March through October. '}No visit is charged until it is done.</span></li></ol>
       <button class="back" data-act="reset">Start over</button>`,
     5: () => `<h2 tabindex="-1">Your lawn gets a custom quote</h2><p>Lawns over 12,000 sq ft are priced one at a time. We will look at ${S.address ? esc(S.address) : 'your address'} and get back to you, usually within 2 business hours.</p>
-      <p class="fine">Want it sooner? Call or text <a href="tel:+16627330133">${PHONE}</a>. In this preview nothing was sent.</p><button class="back" data-act="2">Back to lawn size</button>`,
-    7: () => `<h2 tabindex="-1">${S.pick ? 'Your weed control price' : 'Weed control: how big is your lawn?'}</h2>${sizer()}
-      ${S.pick ? `<div class="plans one"><div class="plan w"><span class="n">Weed control and fertilizer</span><span class="p" data-solo>${$(size().fwc)}</span><small>per treatment, eight a year. Cancel anytime.</small></div></div>
-      <p>We get back to you to set up the first treatment, usually within 2 business hours.</p>` : ''}
-      <p class="fine">Mowing too? Book both and save 10%. In this preview nothing was sent.</p><button class="btn go" data-act="2">See mowing prices</button>`,
+      <p class="fine">Want it sooner? Call or text <a href="tel:+16627330133">${PHONE}</a>. ${PREVIEW ? 'In this preview nothing was sent.' : ''}</p><button class="back" data-act="2">Back to lawn size</button>`,
+    7: () => `<h2 tabindex="-1">We need to finish this one with you</h2><p>Your card was not saved and nothing is booked yet. ${S.late ? 'We have your details and will get back to you, usually within 2 business hours.' : ''}</p><p>Call or text <a href="tel:+16627330133">${PHONE}</a> to finish now.</p><button class="back" data-act="2">Back to your price</button>`,
+    8: () => `<h2 tabindex="-1">No card was saved</h2><p>Nothing is booked and nothing was charged. ${S.pick && S.first ? 'You can pick up where you left off.' : ''}</p>${S.pick && S.first ? '<button class="btn go" data-act="3">Try again</button>' : '<button class="btn go" data-act="reset">Get my price</button>'}<p class="fine">Rather talk to a real person? Call or text <a href="tel:+16627330133">${PHONE}</a>.</p>`,
+    10: () => `<h2 tabindex="-1">We could not check your card yet</h2><p>If it saved, you are booked and we will text you. You do not need to do it again.</p><p>To check with us, call or text <a href="tel:+16627330133">${PHONE}</a>.</p>`,
+    9: () => `<h2 tabindex="-1">Checking your card</h2><p>One moment. Keep this page open.</p>`,
     6: () => `<h2 tabindex="-1">We may not mow there yet</h2><p>Right now we mow in Southaven, Olive Branch, Germantown and Collierville. If you are close to one of them, call or text <a href="tel:+16627330133">${PHONE}</a> and we will tell you straight.</p><button class="back" data-act="1">Back to your details</button>`
   };
-  const summary = () => {
-    const c = size()[S.plan];
-    return `<div class="sum"><div><span>${S.plan === 'weekly' ? 'Weekly' : 'Every other week'} mowing</span><b>${$(cut(c))} per cut</b></div>${bundled() ? `<div><span>Weed control, 8 a year</span><b>${$(P.tenOff(size().fwc))} each</b></div>` : ''}<div><span>Lawn</span><b>${size().name}, ${size().range.toLowerCase()}</b></div><div><span>Where</span><b>${esc(S.address)}, ${CITIES[S.city]}</b></div></div>`;
-  };
+  const summary = () => `<div class="sum">${mowing() ? `<div><span>${S.plan === 'weekly' ? 'Weekly' : 'Every other week'} mowing</span><b>${$(mowing())} per cut</b></div>` : ''}${weeds() ? `<div><span>Weed control, 8 a year</span><b>${$(weeds())} each</b></div>` : ''}<div><span>Lawn</span><b>${size().name}, ${size().range.toLowerCase()}</b></div>${S.address ? `<div><span>Where</span><b>${esc(S.address)}, ${CITIES[S.city]}</b></div>` : ''}</div>`;
 
   // Where the visitor first came from (from PR 15): the first landing page and referrer are kept for the whole visit,
   // and a newer ad click replaces only the campaign fields. It rides along with every form as hidden values.
   const CAMPAIGN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  const back = new URLSearchParams(location.search).get('booked');   // set when Stripe sends them back. Taken out of the address before anything records it
+  if (back !== null) history.replaceState(null, '', location.pathname + location.hash);
   const attribution = (() => {
     const KEY = 'odyssey_attribution', q = new URLSearchParams(location.search); let a = {};
     try { const s = JSON.parse(sessionStorage.getItem(KEY) || '{}'); if (s && typeof s === 'object' && !Array.isArray(s)) a = s; } catch (_) {}
@@ -80,17 +83,31 @@
     try { sessionStorage.setItem(KEY, JSON.stringify(a)); } catch (_) {}
     return a;
   })();
-  // Every form ends here. The live version sends `lead` to the Homeworks connection; the preview only keeps the last one in memory.
-  const submit = (form, el, data) => {
-    const lead = Object.assign({ form, page: el.closest('.page').dataset.page }, data, attribution);
-    if (PREVIEW) { window.OdysseyLastLead = lead; return; }
-    throw new Error('The form is not connected yet');
+  // Every form ends here. The lead goes to the bookings program, which saves it. If that is down, or a
+  // person has to answer it, it also goes out by email, the way the old site did. In a preview it stays in memory.
+  const post = async (url, body) => {
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(25000) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || r.status);
+    return j;
   };
-  const quoteLead = extra => { const { step, errs, ...d } = S; return Object.assign(d, { bundle: bundled() }, extra); };
+  const mail = lead => { const { website, token, ...d } = lead; return post(MAIL, Object.assign({ _subject: `Website ${d.form}: ${[d.first, d.last].join(' ')}` }, d)); };
+  const submit = async (form, el, data) => {
+    const lead = Object.assign({ form, page: el.closest('.page').dataset.page }, data, attribution);
+    if (PREVIEW) { window.OdysseyLastLead = lead; return { token: '' }; }
+    if (lead.website) return { token: '' };   // only bots fill in the hidden box
+    if (form === 'application') { await mail(lead); return { token: '' }; }
+    const [saved, sent] = await Promise.allSettled([post(API + '/lead', lead), form === 'price' ? null : mail(lead)]);
+    if (saved.status === 'fulfilled') return saved.value;
+    if (form === 'price') await mail(lead); else if (sent.status === 'rejected') throw sent.reason;
+    return { token: '' };
+  };
+  const quoteLead = extra => { const { step, errs, late, ...d } = S; return Object.assign(d, { service: svc() }, extra); };
+  let lead = Promise.resolve({ token: '' });   // the price lead, sent while they look at the price
 
   const widgets = [...document.querySelectorAll('.quote')];
   const draw = () => widgets.forEach((el, i) => {
-    const pct = { 1: 20, 2: S.pick ? 65 : 45, 3: 85, 4: 100, 5: 100, 6: 20, 7: 100 }[S.step];
+    const pct = { 1: 20, 2: S.pick ? 65 : 45, 3: 85, 4: 100, 5: 100, 6: 20, 7: 85, 8: 85, 9: 90, 10: 90 }[S.step];
     el.innerHTML = `<div class="bar"><i style="width:${pct}%"></i></div><form class="q" novalidate>${views[S.step]('q' + i + '-', el)}</form>`;
   });
   const go = (step, el) => { S.step = step; draw(); const h = el.querySelector('h2'); h.focus({ preventScroll: true }); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); };
@@ -108,28 +125,44 @@
     S.errs = e; return !Object.keys(e).length;
   };
   widgets.forEach(el => {
-    const home = el.dataset.city;
+    const home = el.dataset.city, first = el.dataset.service || 'mow';
     el.addEventListener('submit', ev => { ev.preventDefault(); const b = el.querySelector('.btn.go'); if (b) act(b.dataset.act); });
     el.addEventListener('input', ev => {
       const t = ev.target;
       if (t.dataset.k) { S[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value; return; }
     });
-    el.addEventListener('change', ev => {
-      const t = ev.target;
-      if ('bundle' in t.dataset) { S.bundle = t.checked; draw(); el.querySelector('[data-bundle]').focus(); }
-    });
+    const wait = (on, text) => { const b = el.querySelector('.btn.go'); if (b) { b.disabled = on; if (on) b.textContent = text; } };
+    const book = async () => {
+      const shown = { mowing: mowing(), weeds: weeds() };
+      if (PREVIEW) { submit('booking', el, quoteLead(shown)); go(4, el); return; }
+      wait(true, 'Opening the card page');
+      try {
+        let { token } = await lead;
+        if (!token) ({ token } = await post(API + '/lead', Object.assign({ form: 'price', page: el.closest('.page').dataset.page }, quoteLead(), attribution)));
+        const r = await post(API + '/book', { token, service: svc(), size: S.pick, plan: S.plan, email: S.email, terms: TERMS_VERSION, shown });
+        if (r.url && /^https:\/\//.test(r.url)) { try { sessionStorage.setItem(KEEP, JSON.stringify(S)); } catch (_) {} location.assign(r.url); return; }
+        S.late = false;
+      } catch (_) {
+        S.late = await mail(Object.assign({ form: 'booking that did not finish' }, quoteLead({ mowing: $(shown.mowing), weeds: $(shown.weeds) }), attribution)).then(() => true, () => false);
+      }
+      go(7, el);
+    };
     const act = a => {
-      if (a === 'price') { if (!check(1)) { draw(); el.querySelector('[aria-invalid]').focus(); return; } submit('price', el, quoteLead()); go(S.city === 'other' ? 6 : 2, el); }
+      if (a === 'price') { if (!check(1)) { draw(); el.querySelector('[aria-invalid]').focus(); return; } lead = submit('price', el, quoteLead()).catch(() => ({ token: '' })); go(S.city === 'other' ? 6 : 2, el); }
       else if (a === 'book') go(3, el);
-      else if (a === 'done') { if (!check(3)) { draw(); el.querySelector('[aria-invalid]').focus(); return; } submit('booking', el, quoteLead({ mowing: cut(size()[S.plan]), weeds: bundled() ? P.tenOff(size().fwc) : 0 })); go(4, el); }
-      else if (a === 'hand') { submit('custom quote', el, quoteLead()); go(5, el); }
-      else if (a === 'weeds') { submit('weed control', el, quoteLead()); go(7, el); }
-      else if (a === 'reset') { S = blank(); S.city = home || ''; go(1, el); }
+      else if (a === 'done') { if (!check(3)) { draw(); el.querySelector('[aria-invalid]').focus(); return; } book(); }
+      else if (a === 'hand') {
+        if (PREVIEW) { submit('custom quote', el, quoteLead()); go(5, el); return; }
+        el.querySelectorAll('button').forEach(b => { b.disabled = true; });
+        submit('custom quote', el, quoteLead()).then(() => go(5, el), () => { S.late = false; go(7, el); });
+      }
+      else if (a === 'reset') { S = blank(); S.city = home || ''; S.service = first; go(1, el); }
       else go(+a, el);
     };
     el.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return; ev.preventDefault();
       if (b.dataset.pick) { S.pick = b.dataset.pick; draw(); el.querySelector(`[data-pick=${S.pick}]`).focus({ preventScroll: true }); el.querySelector('.plans').scrollIntoView({ block: 'nearest' }); }
+      else if (b.dataset.want) { S.service = b.dataset.want; draw(); el.querySelector(`[data-want=${S.service}]`).focus({ preventScroll: true }); }
       else if (b.dataset.plan) { S.plan = b.dataset.plan; draw(); el.querySelector(`[data-plan=${S.plan}]`).focus({ preventScroll: true }); }
       else if (b.dataset.act) act(b.dataset.act);
     });
@@ -155,13 +188,20 @@
     f.addEventListener('submit', ev => {
       ev.preventDefault(); inputs.forEach(x => say(x, wrong(x)));
       const bad = f.querySelector('[aria-invalid]'); if (bad) { bad.focus(); return; }
-      const d = {}; new FormData(f).forEach((v, k) => { d[k] = v; }); submit(f.dataset.form, f, d);
+      const d = {}; new FormData(f).forEach((v, k) => { d[k] = v; });
       const est = f.dataset.form === 'estimate', mow = d.service === 'Lawn mowing', far = est && !mow && d.service !== 'Other' && P.isTennessee(d.city, d.address);
       const more = far ? `Right now we only mow in Germantown and Collierville. Everything else we do is in Southaven and Olive Branch, Mississippi. <a href="${PRICE}">See your mowing price</a>.`
         : est && d.city === 'other' ? 'We work in Southaven and Olive Branch, and mow in Germantown and Collierville. If you are close to one of them, we will tell you straight if we can get to you.'
         : mow ? `You can also <a href="${PRICE}">see your mowing price now</a>, without waiting on us.` : f.dataset.done;
-      f.innerHTML = `<h2 tabindex="-1">${far ? 'We don’t do that in Tennessee yet' : `Thanks, ${esc(d.first)}`}</h2><p>${more}</p><p class="fine">In a hurry? Call or text <a href="tel:+16627330133">${PHONE}</a>. In this preview nothing was sent.</p>`;
-      const h = f.querySelector('h2'); h.focus({ preventScroll: true }); if (f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'start' });
+      const thanks = () => { f.innerHTML = `<h2 tabindex="-1">${far ? 'We don’t do that in Tennessee yet' : `Thanks, ${esc(d.first)}`}</h2><p>${more}</p><p class="fine">In a hurry? Call or text <a href="tel:+16627330133">${PHONE}</a>. ${PREVIEW ? 'In this preview nothing was sent.' : ''}</p>`;
+        const h = f.querySelector('h2'); h.focus({ preventScroll: true }); if (f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'start' }); };
+      if (PREVIEW) { submit(f.dataset.form, f, d); thanks(); return; }
+      const b = f.querySelector('[type=submit]'), label = b.textContent; b.disabled = true; b.textContent = 'Sending';
+      submit(f.dataset.form, f, d).then(thanks, () => {
+        b.disabled = false; b.textContent = label;
+        let m = f.querySelector('.lost'); if (!m) { m = document.createElement('p'); m.className = 'err lost'; m.setAttribute('role', 'alert'); b.after(m); }
+        m.innerHTML = `That did not send. Try once more, or call or text <a href="tel:+16627330133">${PHONE}</a>.`;
+      });
     });
   });
   // menus
@@ -169,13 +209,15 @@
   document.addEventListener('click', ev => document.querySelectorAll('.menu details[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; }));
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('.menu details[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
 
+  let want = '';   // the service a "Get my price" link asked for
   // jump buttons, and "Get my price" goes to the quote on this page if there is one
   const reveal = n => n.scrollIntoView({ block: 'start' });
   document.addEventListener('click', ev => {
     const j = ev.target.closest('[data-jump]'); if (j) { const t = j.closest('.page').querySelector(`[data-at="${j.dataset.jump}"]`); reveal(t); const i = t.querySelector('input:not([type=hidden])'); if (i) i.focus({ preventScroll: true }); return; }
     const p = ev.target.closest('a[data-price]'); if (!p) return;
-    const w = p.closest('.page').querySelector('.quote'); if (!w) return;
-    ev.preventDefault(); if (p.dataset.price === 'bundle') { S.bundle = true; draw(); }
+    want = p.dataset.price;
+    const w = p.closest('.page').querySelector('.quote'); if (!w) { if (!ONE && want) p.href = PRICE + '?for=' + want; return; }
+    ev.preventDefault(); if (p.dataset.price && S.step < 3) { S.service = p.dataset.price; draw(); }
     reveal(w); const i = w.querySelector('input,h2'); if (i) i.focus({ preventScroll: true });
   });
 
@@ -187,12 +229,28 @@
       pages.forEach(x => { x.hidden = x !== p; });
       p.querySelectorAll('.menu').forEach(m => m.classList.remove('open'));
       document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); document.documentElement.style.scrollBehavior = '';
-      const c = p.querySelector('.quote'); if (S.step === 1 && c && c.dataset.city) S.city = c.dataset.city; draw();
+      const c = p.querySelector('.quote'); if (S.step === 1 && c) { if (c.dataset.city) S.city = c.dataset.city; S.service = want || c.dataset.service || 'mow'; } want = ''; draw();
     };
     addEventListener('hashchange', show); show();
-  } else { const c = widgets[0]; if (c && c.dataset.city) S.city = c.dataset.city; }
+  } else { const c = widgets[0]; if (c) { S.city = c.dataset.city || ''; const q = new URLSearchParams(location.search).get('for'); S.service = WANT[q] ? q : c.dataset.service || 'mow'; } }
   const start = d => { if (d && d.S) S = Object.assign(blank(), d.S); draw(); };
   const hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(() => ({ S }));
   if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+
+  // back from Stripe: ask whether the card saved, and pick the quote back up either way
+  if (!PREVIEW && back !== null && widgets[0]) (async () => {
+    const el = widgets[0]; let old = {};
+    try { old = JSON.parse(sessionStorage.getItem(KEEP) || '{}') || {}; } catch (_) {}
+    S = Object.assign(blank(), old, { errs: {} }); go(9, el); el.scrollIntoView({ block: 'start' });
+    let r = {};
+    for (let i = 0; i < 5; i++) {
+      r = await post(API + '/confirm', { token: back }).catch(() => ({}));
+      if (r.booking) { S.service = r.booking.service; S.pick = r.booking.size; S.plan = r.booking.plan; }
+      if (r.status === 'booked') { try { sessionStorage.removeItem(KEEP); } catch (_) {} if (S.first) mail(Object.assign({ form: 'booking' }, quoteLead({ mowing: $(mowing()), weeds: $(weeds()) }), attribution)).catch(() => {}); go(4, el); return; }
+      if (r.status === 'again') break;
+      await new Promise(done => setTimeout(done, 1500));
+    }
+    lead = Promise.resolve({ token: back }); go(r.status ? 8 : 10, el);
+  })();
 }

@@ -205,3 +205,7 @@ footer .lg{background:#fff;border-radius:10px;padding:8px 12px;display:inline-bl
 .newline{background:#ffe9a8;color:#3b2b00;font-size:13px;padding:2px 8px;border-radius:6px;margin-right:4px}
 .draft{background:#ffe9a8;color:#3b2b00;padding-block:14px}.draft a{color:#3b2b00;font-weight:700}
 @media(max-width:600px){.gal{gap:10px}.wide td{font-size:15px}}
+.wants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--sand);border-radius:12px;padding:5px;margin-bottom:12px}
+.wants button{display:grid;align-content:center;justify-items:center;gap:1px;min-height:52px;border:0;border-radius:9px;background:none;font:inherit;font-size:15px;line-height:1.25;color:inherit;cursor:pointer;padding:6px 4px}
+.wants button[aria-pressed=true]{background:var(--forest);color:#fff}.wants span{font-size:13px}
+[data-weed]{display:grid;gap:4px}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.btn:disabled{opacity:.65;cursor:default}
