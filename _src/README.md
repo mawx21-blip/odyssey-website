@@ -7,6 +7,8 @@
 - `python3 _src/build.py --one DIR` builds the whole preview as one clickable page. It never sends anything, whatever is set.
 - `python3 _src/build.py --test FILE` writes the real quote form on one page, for the bookings program to serve in test mode.
 
+The form asks the bookings program how big the lawn is (`POST /lawn`, Mississippi only, from public lot records) and shows the price at once with both services picked. No answer means the visitor picks a size. The preview shows an example size.
+
 How the forms send: every form ends in `submit()` in `site.js`. The lead goes to the bookings program. Anything a person has to answer also goes out by email through Formspree, like the old site, and so does any lead the program could not take. Booking opens Stripe's own card page, then comes back to `/get-price/?booked=...`; `site.js` takes that out of the address before anything else reads it, so keep the analytics tag after it.
 
 If a price changes, change it here and in the bookings program together. If they differ, it refuses the booking and the visitor is asked to call.
@@ -14,7 +16,7 @@ If a price changes, change it here and in the bookings program together. If they
 **Do not deploy yet.** Before it goes live:
 
 1. Turn the bookings program on, do one test booking, and build with `ODYSSEY_API` set.
-2. Approve the terms, take out the yellow draft bar, and set `TERMS` in `build.py` to the approved date. Approve the two lines marked New on the privacy page, set its date, and take out the marks.
+2. Approve the terms, take out the yellow draft bar, and set `TERMS` in `build.py` to the approved date. Approve the three lines marked New on the privacy page, set its date, and take out the marks.
 3. Remove the `noindex` line and the yellow preview bar, and put the Google Analytics tag back (G-1PZ1QWVX6S).
 4. `olive-branch-quote/` is untouched and still says $50 a cut. Redirect it to `/olive-branch-ms/`.
 
