@@ -310,8 +310,20 @@ def one(out):
 <meta name="claude:search" content="Clickable private preview of a redesigned lawn care company website. Browse every page: mowing, weed control, trimming, mulch, flower beds, cleanups, fire ants, grubs, Christmas lights, cities, about, contact, careers, privacy and draft booking terms. Try the instant mowing quote that shows weekly beside every other week prices. Forest green, cream and truck orange. Nothing typed is sent. Also: site mockup, website redesign.">
 <link rel="stylesheet" href="site.css"></head><body>{body}<script src="price.js"></script><script src="site.js"></script></body></html>''')
 
+def test(out):
+    # The real quote form on one page, for the bookings program to serve in test mode. It talks to whatever address serves it.
+    page = lambda s, b: f'<div class="page" data-page="{s}"><main>{b}</main></div>'
+    terms = re.sub(r'<div class="draft">.*?</div></div>', '<div class="draft"><div class="wrap"><b>Draft.</b> Not in effect yet.</div></div>', P['terms']['body'], flags=re.S)
+    body = page('get-price', '<section class="band forest"><div class="wrap stack"><h1>Test booking</h1><p class="soft">Private test page. Only the business email can get through, and nothing here charges a card.</p></div></section><section class="band"><div class="wrap" style="max-width:640px">' + quote() + '</div></section>') + page('terms', terms)
+    body = re.sub(r'href="/[a-z0-9-]*/?"', 'href="#get-price"', body)
+    css = re.sub(r'@font-face\s*\{[^}]*FONTURL[^}]*\}', '', CSS); assert 'FONTURL' not in css
+    js = JS.replace("'__API__'", 'location.origin'); assert '__API__' not in js and '</script' not in js
+    open(out, 'w', encoding='utf-8').write('<!DOCTYPE html>\n<!-- Built by _src/build.py --test in the website repository. Do not edit here. -->\n'
+        f'<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Odyssey test booking</title><style>{css}</style></head><body>{body}<script>{PRICE}</script><script>{js}</script></body></html>\n')
+
 if __name__ == '__main__':
-    if '--one' in sys.argv: one(sys.argv[sys.argv.index('--one') + 1])
+    if '--test' in sys.argv: test(sys.argv[sys.argv.index('--test') + 1])
+    elif '--one' in sys.argv: one(sys.argv[sys.argv.index('--one') + 1])
     else: site(); lists()
     BAN = ('—', '–', '10+ years', 'gravel', 'limestone', 'Hernando', 'Horn Lake', 'Byhalia', 'free timer', 'pre-emergent', 'full-time', '$50', 'DeSoto', '100+ Google', 'call Michael', 'text Michael', '2026 is nearly')
     bad = [(s, w) for s, p in P.items() if s != 'notes' for w in BAN if w.lower() in p['body'].lower()]

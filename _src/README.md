@@ -5,6 +5,7 @@
 - `python3 _src/build.py` rebuilds the pages in the site folders. With nothing else set they are in preview mode: `noindex`, and the forms send nothing.
 - `ODYSSEY_API=https://address-of-the-bookings-program python3 _src/build.py` builds the same pages with the forms connected.
 - `python3 _src/build.py --one DIR` builds the whole preview as one clickable page. It never sends anything, whatever is set.
+- `python3 _src/build.py --test FILE` writes the real quote form on one page, for the bookings program to serve in test mode.
 
 How the forms send: every form ends in `submit()` in `site.js`. The lead goes to the bookings program. Anything a person has to answer also goes out by email through Formspree, like the old site, and so does any lead the program could not take. Booking opens Stripe's own card page, then comes back to `/get-price/?booked=...`; `site.js` takes that out of the address before anything else reads it, so keep the analytics tag after it.
 
