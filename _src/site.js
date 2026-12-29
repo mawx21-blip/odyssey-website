@@ -77,7 +77,7 @@
     },
     3: u => `<h2 tabindex="-1">Save a card to book</h2><p class="sub">Nothing is charged today. Your card is charged after each visit, and you can cancel anytime.</p>${summary()}
       ${okMail(S.email.trim()) && !S.errs.email ? `<p class="fine">Receipts go to ${esc(S.email)}.</p>` : field(u, 'email', 'Email for receipts', 'email', 'email')}
-      ${PREVIEW ? '<div class="card"><b>Stripe’s secure card page opens next</b><span>The preview skips it and takes no card.</span></div>' : '<p class="fine">Next you go to Stripe’s secure page to save the card. We never see the number.</p>'}
+      ${PREVIEW ? '<div class="card"><b>Stripe’s card box goes here</b><span>The preview leaves it out and takes no card.</span></div>' : '<div class="cardbox" aria-busy="true"><p class="fine">Opening the card box.</p></div><p class="err" role="alert" hidden></p><p class="fine note">Your card goes straight to Stripe. We never see the number.</p>'}
       <button class="btn go" data-act="done">${PREVIEW ? `Book my ${{ mow: 'mowing', weeds: 'weed control', both: 'mowing and weed control' }[svc()]}` : 'Save my card and book'}</button><p class="fine">By booking you agree to our <a href="${TERMS}">booking terms</a>.</p><button class="back" data-act="2">Back to your price</button>`,
     4: () => `<h2 tabindex="-1">${S.first ? `You are on the list, ${esc(S.first)}` : 'You are on the list'}</h2><p class="sub">${PREVIEW ? 'In this preview nothing was sent, saved or charged.' : 'Your card is saved. Nothing was charged today.'}</p>${summary()}
       <ol class="ticks g"><li><span>We check the address and the lawn size.</span></li><li><span>We text you ${{ mow: 'your mow day', weeds: 'the date of your first treatment', both: 'your mow day and the date of your first treatment' }[svc()]}.</span></li><li><span>${svc() === 'weeds' ? '' : 'Mowing runs mid-March through October. '}No visit is charged until it is done.</span></li></ol>
@@ -128,12 +128,48 @@
   const quoteLead = extra => { const { step, errs, late, lawn, looking, picked, manual, label, town, where, ...d } = S; d.sms = 'yes'; if (lawn) d.measured = lawn.sqft + ' sq ft'; return Object.assign(d, { service: svc() }, extra); };
   let lead = Promise.resolve({ token: '' });   // the price lead, sent while they look at the price
 
+  // Stripe's card box, on this page. If it cannot open, the button goes to Stripe's own page instead.
+  let card = null;
+  const stripeJs = () => window.Stripe ? Promise.resolve(window.Stripe) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://js.stripe.com/endive/stripe.js'; s.onload = () => window.Stripe ? ok(window.Stripe) : no(); s.onerror = no; document.head.append(s); });
+  const openCard = async el => {
+    const box = el.querySelector('.cardbox'), b = el.querySelector('.btn.go'), mine = () => box.isConnected && S.step === 3; card = null; b.disabled = true;
+    const away = () => { if (!mine()) return; card = null; box.remove(); el.querySelector('.note').textContent = 'Next you go to Stripe’s secure page to save the card. We never see the number.'; b.disabled = false; };
+    const slow = setTimeout(away, 15000);
+    try {
+      const { token } = await lead, r = await post(API + '/card', { token });
+      if (r.done) { clearTimeout(slow); if (mine()) finish(token, el); return; }
+      if (!r.key) throw 0;
+      const stripe = (await stripeJs())(r.key, r.account ? { stripeAccount: r.account } : {});
+      if (!mine()) { clearTimeout(slow); return; }
+      const css = getComputedStyle(document.documentElement), v = (n, or) => css.getPropertyValue(n).trim() || or;
+      const elements = stripe.elements(Object.assign(r.secret ? { clientSecret: r.secret, customerSessionClientSecret: r.session } : { mode: 'setup', currency: 'usd', paymentMethodTypes: ['card'] },
+        { appearance: { variables: { colorPrimary: v('--forest', '#123021'), colorText: v('--ink', '#17231b'), colorDanger: '#9b2c12', borderRadius: '10px', fontSizeBase: '16px' } } }));
+      const e = elements.create('payment', { wallets: { applePay: 'never', googlePay: 'never', link: 'never' }, defaultValues: { billingDetails: { name: `${S.first} ${S.last}`.trim(), email: S.email.trim(), phone: S.phone, address: { country: 'US', postal_code: (/\b(3[89]\d{3})\s*$/.exec(S.address) || [])[1] || '' } } } });
+      e.on('ready', () => { clearTimeout(slow); if (!mine()) return; card = { stripe, elements, secret: r.secret, token }; box.removeAttribute('aria-busy'); box.querySelectorAll('.fine').forEach(x => x.remove()); b.disabled = false; });
+      e.on('loaderror', () => { clearTimeout(slow); away(); });
+      const spot = document.createElement('div'); box.append(spot); e.mount(spot);
+    } catch (_) { clearTimeout(slow); away(); }
+  };
+  const done = el => { try { sessionStorage.removeItem(KEEP); } catch (_) {} if (S.first) mail(Object.assign({ form: 'booking' }, quoteLead({ mowing: $(mowing()), weeds: $(weeds()) }), attribution)).catch(() => {}); go(4, el); };
+  // ask whether the card saved
+  const finish = async (token, el) => {
+    go(9, el); let r = {};
+    for (let i = 0; i < 5; i++) {
+      r = await post(API + '/confirm', { token }).catch(() => ({}));
+      if (r.booking) { S.service = r.booking.service; S.pick = r.booking.size; S.plan = r.booking.plan; }
+      if (r.status === 'booked') { done(el); return; }
+      if (r.status === 'again') break;
+      await new Promise(next => setTimeout(next, 1500));
+    }
+    lead = Promise.resolve({ token }); go(r.status ? 8 : 10, el);
+  };
+
   const widgets = [...document.querySelectorAll('.quote')];
   const draw = () => widgets.forEach((el, i) => {
     const pct = { 1: 20, 2: S.pick ? 65 : 45, 3: 85, 4: 100, 5: 100, 7: 85, 8: 85, 9: 90, 10: 90 }[S.step];
     el.innerHTML = `<div class="bar"><i style="width:${pct}%"></i></div><form class="q" novalidate>${views[S.step]('q' + i + '-', el)}</form>`;
   });
-  const go = (step, el) => { S.step = step; draw(); const h = el.querySelector('h2'); h.focus({ preventScroll: true }); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); };
+  const go = (step, el) => { S.step = step; draw(); const h = el.querySelector('h2'); h.focus({ preventScroll: true }); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); if (step === 3 && !PREVIEW) openCard(el); };
   const okMail = m => /^\S+@\S+\.\S{2,}$/.test(m);
   const check = step => {
     const e = {};
@@ -188,11 +224,21 @@
     const book = async () => {
       const shown = { mowing: mowing(), weeds: weeds() };
       if (PREVIEW) { submit('booking', el, quoteLead(shown)); go(4, el); return; }
-      wait(true, 'Opening the card page');
+      const c = card, label = 'Save my card and book', oops = m => { const p = el.querySelector('.err[role=alert]'); p.textContent = m || ''; p.hidden = !m; };
+      if (c) {
+        oops(''); wait(true, 'Saving your card');
+        const bad = (await c.elements.submit()).error; if (bad) { wait(false); el.querySelector('.btn.go').textContent = label; if (bad.type !== 'validation_error') oops(bad.message); return; }
+      } else wait(true, 'Opening the card page');
       try {
         let { token } = await lead;
         if (!token) ({ token } = await post(API + '/lead', Object.assign({ form: 'price', page: el.closest('.page').dataset.page }, quoteLead(), attribution)));
-        const r = await post(API + '/book', { token, service: svc(), size: S.pick, plan: S.plan, email: S.email, terms: TERMS_VERSION, shown });
+        const r = await post(API + '/book', { token, service: svc(), size: S.pick, plan: S.plan, email: S.email, terms: TERMS_VERSION, shown, here: !!c && !!c.secret });
+        if (r.here) {
+          try { sessionStorage.setItem(KEEP, JSON.stringify(S)); } catch (_) {}   // some banks send them away to approve it
+          const { error } = await c.stripe.confirmSetup({ elements: c.elements, clientSecret: c.secret, confirmParams: { return_url: `${location.origin}${location.pathname}?booked=${token}` }, redirect: 'if_required' });
+          if (error && error.code !== 'setup_intent_unexpected_state') { wait(false); el.querySelector('.btn.go').textContent = label; oops(error.message || 'That card did not save. Try again or use another card.'); return; }
+          finish(token, el); return;
+        }
         if (r.url && /^https:\/\//.test(r.url)) { try { sessionStorage.setItem(KEEP, JSON.stringify(S)); } catch (_) {} location.assign(r.url); return; }
         S.late = false;
       } catch (_) {
@@ -310,15 +356,6 @@
   if (!PREVIEW && back !== null && widgets[0]) (async () => {
     const el = widgets[0]; let old = {};
     try { old = JSON.parse(sessionStorage.getItem(KEEP) || '{}') || {}; } catch (_) {}
-    S = Object.assign(blank(), old, { errs: {} }); go(9, el); el.scrollIntoView({ block: 'start' });
-    let r = {};
-    for (let i = 0; i < 5; i++) {
-      r = await post(API + '/confirm', { token: back }).catch(() => ({}));
-      if (r.booking) { S.service = r.booking.service; S.pick = r.booking.size; S.plan = r.booking.plan; }
-      if (r.status === 'booked') { try { sessionStorage.removeItem(KEEP); } catch (_) {} if (S.first) mail(Object.assign({ form: 'booking' }, quoteLead({ mowing: $(mowing()), weeds: $(weeds()) }), attribution)).catch(() => {}); go(4, el); return; }
-      if (r.status === 'again') break;
-      await new Promise(done => setTimeout(done, 1500));
-    }
-    lead = Promise.resolve({ token: back }); go(r.status ? 8 : 10, el);
+    S = Object.assign(blank(), old, { errs: {} }); finish(back, el); el.scrollIntoView({ block: 'start' });
   })();
 }
