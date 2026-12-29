@@ -142,7 +142,7 @@
       const stripe = (await stripeJs())(r.key, r.account ? { stripeAccount: r.account } : {});
       if (!mine()) { clearTimeout(slow); return; }
       const css = getComputedStyle(document.documentElement), v = (n, or) => css.getPropertyValue(n).trim() || or;
-      const elements = stripe.elements(Object.assign(r.secret ? { clientSecret: r.secret, customerSessionClientSecret: r.session } : { mode: 'setup', currency: 'usd', paymentMethodTypes: ['card'] },
+      const elements = stripe.elements(Object.assign(r.secret ? { clientSecret: r.secret, customerSessionClientSecret: r.session } : { mode: 'setup', currency: 'usd', allowedPaymentMethodTypes: ['card'] },
         { appearance: { variables: { colorPrimary: v('--forest', '#123021'), colorText: v('--ink', '#17231b'), colorDanger: '#9b2c12', borderRadius: '10px', fontSizeBase: '16px' } } }));
       const e = elements.create('payment', { wallets: { applePay: 'never', googlePay: 'never', link: 'never' }, defaultValues: { billingDetails: { name: `${S.first} ${S.last}`.trim(), email: S.email.trim(), phone: S.phone, address: { country: 'US', postal_code: (/\b(3[89]\d{3})\s*$/.exec(S.address) || [])[1] || '' } } } });
       e.on('ready', () => { clearTimeout(slow); if (!mine()) return; card = { stripe, elements, secret: r.secret, token }; box.removeAttribute('aria-busy'); box.querySelectorAll('.fine').forEach(x => x.remove()); b.disabled = false; });
